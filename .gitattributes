@@ -1,5 +1,6 @@
 * text=auto eol=lf
-*.cmd text eol=crlf
+# The .cmd launchers are stored with their Windows line endings (CRLF), exactly as they are used.
+*.cmd -text
 *.ttf binary
 *.ogg binary
 *.png binary

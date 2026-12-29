@@ -1,6 +1,7 @@
-# Installs the Minimal profile on a new Windows machine in a folder with spaces and makes a real video.
-# Started by hand, before a release.
-name: full install
+# Installs the Minimal profile on a new Windows machine, in a folder with spaces, runs all tests and renders a sample film.
+# It says nothing about Standard (Blender, lip sync, German voice) or Full (image generation): no workflow installs those.
+# Started by hand, before a release. Downloads about 1 GB.
+name: minimal install
 on:
   workflow_dispatch:
 permissions:
@@ -8,13 +9,13 @@ permissions:
 jobs:
   minimal:
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           path: a folder with spaces
-      - name: Install
+      - name: Install Minimal
         shell: cmd
         working-directory: a folder with spaces
         run: studio.cmd setup --minimal --yes
@@ -35,3 +36,4 @@ jobs:
           name: sample-film
           path: a folder with spaces/workspace/previews/*_sample.mp4
           if-no-files-found: error
+          retention-days: 7
