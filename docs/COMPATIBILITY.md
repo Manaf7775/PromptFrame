@@ -34,6 +34,17 @@ The clean installation ran on the same computer, from a fresh `git clone`, in a 
 | Rendering without the graphics card, simulated on the test computer | HyperFrames: passed. Blender with Cycles on the processor: six small frames passed |
 | Blender rendering on an AMD card | Passed |
 
+## What is checked where
+
+| Check | Where | When |
+| --- | --- | --- |
+| Unit tests | GitHub, workflow "unit tests" | every change |
+| Minimal installation, all tests, one sample film | GitHub, workflow "minimal install" | by hand, before a release |
+| Standard installation | the test computer only; no workflow | before a release |
+| Full installation (experimental) | the test computer only; no workflow, and no image generation on GitHub | see the tables here |
+
+A green badge means that the unit tests passed. It does not mean that Standard or Full was installed.
+
 ## Started, but not checked
 
 | Feature | State |
@@ -48,7 +59,7 @@ The clean installation ran on the same computer, from a fresh `git clone`, in a 
 - Remotion and Manim, the optional skill packs, `setup --reuse` with a real render
 - Narration in languages other than English and German
 - The podcast template without changes (its example film passed), blank template in 9:16 and 4K
-- The GitHub Actions workflows
+- The workflow "minimal install" on GitHub
 - An independent review by a second agent with the review packet
 
 macOS and Linux are not supported: the installer downloads Windows programs.

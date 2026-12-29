@@ -1,4 +1,5 @@
-name: tests
+# Unit tests only. They need Python and nothing else: no profile is installed and no film is rendered.
+name: unit tests
 on:
   push:
     branches: [main]
