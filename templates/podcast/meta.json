@@ -1,0 +1,39 @@
+{
+ "id": "podcast",
+ "name": "Podcast: 3D presenter and robot co-host with topic cards",
+ "theme": "studio",
+ "music": {
+  "style": "calm"
+ },
+ "tail": 2.4,
+ "captions": {
+  "style": "panel",
+  "ink": "#F4F1EA",
+  "accent": "#FF7A1A",
+  "top": 1240,
+  "size": 60
+ },
+ "blender": {
+  "wall": "#1F1B18",
+  "floor": "#3A2A22",
+  "led": "#FF7A1A",
+  "warm": "#FFB36B",
+  "key": 750,
+  "screen": "#2A1C14",
+  "host": {
+   "top": "#2D5BFF"
+  },
+  "robot": {
+   "accent": "#FF7A1A",
+   "eye": "#3FE0FF"
+  }
+ },
+ "keep_text": [
+  {"text": "Next episode", "reason": "end card that fits every episode"},
+  {"text": "See you there", "reason": "end card that fits every episode"},
+  {"text": "Robot co-host", "reason": "role of the second speaker in this format"}
+ ],
+ "formats": [
+  "vertical"
+ ]
+}

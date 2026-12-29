@@ -1,0 +1,4 @@
+{ "name": "Vertical social (Reels / TikTok / Shorts)", "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30, "fps_alt": 60,
+  "video": "H.264 High yuv420p", "audio": "AAC 48 kHz stereo", "loudness_lufs": -14, "true_peak_dbtp": -1,
+  "safe": { "top": 340, "bottom_text_limit": 1330, "left": 132, "right": 948 }, "caption_top": 1240, "caption_size": 62,
+  "render": "hyperframes render -q delivery" }

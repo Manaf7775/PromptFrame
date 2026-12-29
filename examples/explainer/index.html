@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/shared/motion.js"></script>
+    <link rel="stylesheet" href="assets/shared/tokens.css" />
+    <!-- Scene table for the wipes; `studio voice` rewrites it to the narration timing -->
+    <script>window.SCENES = {"ask": [0, 4], "split": [4, 8], "scatter": [8, 12], "sunset": [12, 16], "outro": [16, 20]};</script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #eceae4; }
+      #root { position: relative; width: 100%; height: 100%; background: var(--ground); }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="theme-paper" data-composition-id="main" data-start="0" data-duration="18" data-width="1080" data-height="1920">
+      <!-- Scene ids equal narration ids -->
+      <div id="ask" data-composition-id="ask" data-composition-src="compositions/ask.html"
+        data-start="0" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="split" data-composition-id="split" data-composition-src="compositions/split.html"
+        data-start="4" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="scatter" data-composition-id="scatter" data-composition-src="compositions/scatter.html"
+        data-start="8" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="sunset" data-composition-id="sunset" data-composition-src="compositions/sunset.html"
+        data-start="12" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="16" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="wipes" data-composition-id="wipes" data-composition-src="compositions/wipes.html"
+        data-start="0" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="18" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 20"></div>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="18" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

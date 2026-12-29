@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ink); color: var(--ground); font-family: var(--font-body); overflow: hidden; }
+    .c-line { position: absolute; left: 124px; font: 400 196px/0.88 var(--font-display); letter-spacing: -0.045em; text-transform: uppercase; }
+    #c-sub { position: absolute; left: 128px; top: 800px; font: 700 54px/1 var(--font-mono); color: #ffffff; }
+    #c-u { position: absolute; left: 124px; top: 880px; width: 760px; height: 40px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="c-l1" class="c-line" style="top:380px">Your</div>
+    <div id="c-l2" class="c-line" style="top:552px">turn.</div>
+    <div id="c-sub">write the prompt →</div>
+    <svg id="c-u" viewBox="0 0 760 40"><path id="c-path" d="M 4 20 C 200 4 520 36 756 14" fill="none" stroke="#FFD400" stroke-width="12" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c-l1", { y: 200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "power4.out" }, 0.1);
+    tl.fromTo("#c-l2", { y: 200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "power4.out" }, 0.6);
+    SM.enter(tl, "#c-sub", 1.1, { from: "left", dist: 60, dur: 0.25 });
+    SM.draw(tl, "#c-path", 1.35, 0.4);
+    tl.to("#c-sub", { x: 16, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.1);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

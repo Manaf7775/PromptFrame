@@ -1,0 +1,10 @@
+[project]
+name = "ai-studio-vision"
+version = "0.1.0"
+description = "Video analysis and footage editing (Standard profile)"
+requires-python = "==3.12.*"
+dependencies = ["numpy>=2.5.5", "opencv-python-headless>=5.1.0.95", "pillow>=13.0.0", "scenedetect[opencv-headless]>=0.7.3", "scikit-image>=0.26.0", "scipy>=1.18.1"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]

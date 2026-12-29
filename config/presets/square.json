@@ -1,0 +1,4 @@
+{ "name": "Square social", "width": 1080, "height": 1080, "aspect": "1:1", "fps": 30,
+  "video": "H.264 High yuv420p", "audio": "AAC 48 kHz stereo", "loudness_lufs": -14, "true_peak_dbtp": -1,
+  "safe": { "top": 54, "bottom": 1026, "left": 54, "right": 1026 }, "caption_top": 880, "caption_size": 56,
+  "render": "hyperframes render -q delivery" }

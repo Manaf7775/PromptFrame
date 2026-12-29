@@ -1,0 +1,21 @@
+{
+ "id": "explainer",
+ "name": "Explainer: step diagram and layer stack",
+ "theme": "paper",
+ "music": {
+  "style": "tech"
+ },
+ "sfx_on_cuts": "whoosh",
+ "scene_lead": 0.25,
+ "tail": 1.3,
+ "captions": {
+  "style": "ink",
+  "ink": "#15161A",
+  "accent": "#DC4410",
+  "top": 1176,
+  "size": 62
+ },
+ "formats": [
+  "vertical"
+ ]
+}

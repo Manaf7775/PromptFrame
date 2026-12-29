@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    .n2-c { position: absolute; top: 190px; width: 530px; height: 580px; border-radius: 36px; }
+    .n2-c svg { position: absolute; left: 60px; top: 60px; width: 410px; height: 320px; }
+    .n2-l { position: absolute; left: 60px; bottom: 56px; font: 400 68px/1 var(--font-display); letter-spacing: -0.03em; }
+  </style>
+  <div id="root" data-composition-id="m2" data-width="1920" data-height="1080">
+    <div id="n2-0" class="n2-c" style="left:110px; background:#C6F432; color:#0E3B2E"><svg viewBox="0 0 280 220"><g fill="none" stroke="#0E3B2E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" class="n2-g0"><path d="M 40 40 H 240 M 40 84 H 240 M 40 128 H 190 M 40 172 H 220" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g></svg><div class="n2-l">Script</div></div>
+    <div id="n2-1" class="n2-c" style="left:695px; background:#F2EFE6; color:#0E3B2E"><svg viewBox="0 0 280 220"><g fill="none" stroke="#0E3B2E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" class="n2-g1"><path d="M 40 110 V 110 M 40 96 V 124 M 65 70 V 150 M 90 38 V 182 M 115 80 V 140 M 140 22 V 198 M 165 54 V 166 M 190 86 V 134 M 215 46 V 174 M 240 92 V 128" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g></svg><div class="n2-l">Voice</div></div>
+    <div id="n2-2" class="n2-c" style="left:1280px; background:#FF7A45; color:#0E3B2E"><svg viewBox="0 0 280 220"><g fill="none" stroke="#0E3B2E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" class="n2-g2"><rect x="40" y="36" width="92" height="66" rx="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect x="150" y="36" width="92" height="66" rx="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect x="40" y="122" width="92" height="66" rx="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect x="150" y="122" width="92" height="66" rx="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g></svg><div class="n2-l">Storyboard</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    [0, 1, 2].forEach((i) => {
+      const t = 0.1 + i * 0.5;
+      tl.fromTo("#n2-" + i, { y: 900, rotation: 4 }, { y: 0, rotation: 0, duration: 0.5, ease: "power4.out" }, t);
+      tl.to(".n2-g" + i + " > *", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out", stagger: 0.08 }, t + 0.3);
+    });
+    window.__timelines["m2"] = tl;
+  </script>
+</template>

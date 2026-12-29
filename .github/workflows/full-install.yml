@@ -1,0 +1,37 @@
+# Installs the Minimal profile on a new Windows machine in a folder with spaces and makes a real video.
+# Started by hand, before a release.
+name: full install
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  minimal:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: a folder with spaces
+      - name: Install
+        shell: cmd
+        working-directory: a folder with spaces
+        run: studio.cmd setup --minimal --yes
+      - name: Check
+        shell: cmd
+        working-directory: a folder with spaces
+        run: studio.cmd doctor
+      - name: Test
+        shell: cmd
+        working-directory: a folder with spaces
+        run: studio.cmd test --unit --functional
+      - name: Make the sample film
+        shell: cmd
+        working-directory: a folder with spaces
+        run: studio.cmd demo stickman
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sample-film
+          path: a folder with spaces/workspace/previews/*_sample.mp4
+          if-no-files-found: error

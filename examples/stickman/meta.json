@@ -1,0 +1,77 @@
+{
+ "id": "stickman",
+ "name": "The Door",
+ "formats": [
+  "vertical"
+ ],
+ "theme": "paper",
+ "music": {
+  "style": "calm",
+  "db": -12
+ },
+ "scene_lead": 0.25,
+ "tail": 1.6,
+ "captions": {
+  "style": "panel",
+  "ink": "#FFFFFF",
+  "accent": "#FF8A5C",
+  "top": 1176,
+  "size": 62
+ },
+ "sfx": [
+  {
+   "sound": "soft-impact",
+   "scene": "knock",
+   "at": 2.3,
+   "db": -2
+  },
+  {
+   "sound": "soft-impact",
+   "scene": "knock",
+   "at": 2.75,
+   "db": -2
+  },
+  {
+   "sound": "dramatic-hit",
+   "scene": "answer",
+   "at": 1.55,
+   "db": -8
+  },
+  {
+   "sound": "impact",
+   "scene": "answer",
+   "at": 2.05,
+   "db": -6
+  },
+  {
+   "sound": "riser",
+   "scene": "light",
+   "at": 0.3,
+   "db": -14
+  },
+  {
+   "sound": "pop",
+   "scene": "light",
+   "at": 2.05,
+   "db": -6
+  },
+  {
+   "sound": "swipe",
+   "scene": "vote",
+   "at": 0.6,
+   "db": -8
+  },
+  {
+   "sound": "swipe",
+   "scene": "vote",
+   "at": 1.0,
+   "db": -8
+  },
+  {
+   "sound": "soft-impact",
+   "scene": "vote",
+   "at": 1.7,
+   "db": -6
+  }
+ ]
+}

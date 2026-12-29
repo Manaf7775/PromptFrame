@@ -1,0 +1,2 @@
+{"id": "blank", "name": "Blank project in any format", "formats": ["vertical", "youtube", "square", "cinema4k"],
+ "theme": "studio", "music": {"style": "calm"}, "scene_lead": 0.25, "tail": 1.2, "captions": {"style": "bold", "accent": "#FF7A1A"}}

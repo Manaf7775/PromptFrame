@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #g-t { position: absolute; left: 124px; top: 340px; font: 400 128px/0.94 var(--font-display); letter-spacing: -0.04em; text-transform: uppercase; }
+    #g-blk { position: absolute; left: 0; top: 740px; width: 1080px; height: 330px; background: #1F6FEB; transform-origin: 0% 50%; }
+    #g-r { position: absolute; left: 124px; top: 798px; font: 400 104px/1 var(--font-display); letter-spacing: -0.04em; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div class="x-floor" data-layout-allow-overflow style="position:absolute; left:0; top:1130px; width:1080px; height:790px; background:#23402E"></div>
+    <div id="g-t"><div>Air scatters</div><div>blue.</div></div><div id="g-blk"></div>
+    <div id="g-r"><div>Rayleigh</div><div>scattering</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    SM.enter(tl, "#g-t", 0.1, { from: "up" });
+    tl.fromTo("#g-blk", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power4.out" }, 1.9);
+    SM.enter(tl, "#g-r", 2.1, { from: "left", dist: 80 });
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

@@ -1,0 +1,106 @@
+{
+ "_about": "All routing rules of the Production Director. core/director.py reads them; skills and docs do not repeat them.",
+ "platforms": {
+  "reels": {"format": "vertical", "longest": 180}, "tiktok": {"format": "vertical", "longest": 600}, "shorts": {"format": "vertical", "longest": 180},
+  "youtube": {"format": "youtube"}, "feed": {"format": "square"}, "cinema": {"format": "cinema4k"}, "presentation": {"format": "youtube"}
+ },
+ "formats": {
+  "vertical": {"aspect": "9:16", "skills": ["reel"], "comfortable": [15, 60]}, "youtube": {"aspect": "16:9"}, "square": {"aspect": "1:1"}, "cinema4k": {"aspect": "16:9"}
+ },
+ "kinds": {
+  "podcast": {"about": "two hosts talk", "always": ["narration"], "skills": ["podcast"], "templates": ["podcast", "blank"], "needs": ["narration", "captions", "music", "characters-3d", "lip-sync"], "tested": "sample film"},
+  "story": {"about": "fiction with characters", "skills": ["stickman"], "templates": ["stickman", "blank"], "needs": ["narration", "captions", "music", "sfx", "characters-2d"], "tested": "sample film"},
+  "interactive": {"about": "the audience votes or decides", "skills": ["stickman"], "templates": ["stickman", "blank"], "needs": ["narration", "captions", "music", "sfx"], "tested": "sample film",
+   "rules": ["End on the question. Both options stay on screen and readable for at least 3 s", "Record the open options in production/CONCEPT.md, so the next episode can continue with the choice"]},
+  "educational": {"about": "explains or teaches something real", "skills": ["explainer"], "templates": ["explainer", "blank"], "needs": ["narration", "captions", "music", "sfx", "diagrams"], "risk": "factual", "tested": "sample film"},
+  "product": {"about": "advertisement or launch film", "skills": ["commercial"], "templates": ["motion-graphics", "blank"], "needs": ["narration", "captions", "music", "sfx"], "tested": "routing only",
+   "rules": ["Every claim about the product comes from the user: list it in production/SOURCES.md as supplied"]},
+  "motion-graphics": {"about": "type and shapes, titles, promos", "skills": ["animate"], "templates": ["motion-graphics", "blank"], "needs": ["narration", "captions", "music", "sfx"], "tested": "sample film"},
+  "footage": {"about": "cut from existing recordings", "skills": ["edit-footage"], "templates": ["blank"], "needs": ["music", "footage-analysis"], "tested": "routing only"},
+  "general": {"about": "nothing of the above", "skills": [], "templates": ["blank"], "needs": ["narration", "captions", "music", "sfx"], "tested": "self-test"}
+ },
+ "templates": {
+  "explainer": {"skill": "explainer", "risk": "factual"}, "podcast": {"skill": "podcast", "needs": ["characters-3d", "lip-sync"]}, "stickman": {"skill": "stickman"},
+  "motion-graphics": {"skill": "animate"}, "blank": {}
+ },
+ "capabilities": {
+  "video": {"about": "HTML and GSAP animation, preview and final render", "components": ["node", "ffmpeg", "chrome", "hyperframes", "media-env"], "skill": "hyperframes"},
+  "narration": {"about": "spoken text, made on this computer", "by_language": true, "skill": "voiceover",
+   "fallback": {"drop": ["narration", "captions", "lip-sync"], "ask": true, "quality": "no voice: the story is told by text on screen and music, so it needs fewer words and more time per scene"}},
+  "captions": {"about": "word by word captions, timed to the voice", "by_language": true, "requires": ["narration"], "skill": "captions"},
+  "music": {"about": "generated music bed", "components": ["media-env"], "skill": "sound-design"},
+  "sfx": {"about": "sound effects from this repository", "components": ["media-env"], "skill": "sound-design"},
+  "diagrams": {"about": "diagrams, charts and labels", "components": ["hyperframes"]},
+  "maths": {"about": "formulas and geometry", "components": ["manim"], "engine": "manim",
+   "fallback": {"use": ["diagrams"], "quality": "simple formulas and shapes as HTML and SVG; no automatic transformation of one formula into another"}},
+  "characters-2d": {"about": "drawn stick figures", "components": ["hyperframes"], "skill": "stickman"},
+  "characters-3d": {"about": "3D host and robot", "components": ["blender"], "engine": "blender", "hardware": "3d", "skill": "blender-scene",
+   "fallback": {"use": ["characters-2d"], "drop": ["lip-sync"], "ask": true, "quality": "two drawn figures instead of 3D hosts; mouths do not follow the words; the podcast template cannot be used"}},
+  "product-3d": {"about": "3D shot of a product", "components": ["blender"], "engine": "blender", "hardware": "3d", "skill": "blender-scene",
+   "fallback": {"use": ["diagrams"], "quality": "large type and the product picture of the user instead of a 3D shot"}},
+  "lip-sync": {"about": "mouth shapes from speech", "components": ["rhubarb"], "requires": ["narration"], "fallback": {"quality": "mouths move without following the words"}},
+  "images": {"about": "pictures generated on this computer", "components": ["comfyui", "sdxl"], "engine": "comfyui", "hardware": "images", "skill": "generate-image",
+   "fallback": {"use": ["diagrams"], "quality": "drawn shapes and type, or pictures of the user, instead of generated pictures"}},
+  "cutouts": {"about": "remove the background of a picture", "components": ["comfyui", "birefnet"], "engine": "comfyui", "hardware": "images", "fallback": {"quality": "pictures keep their background, or the user supplies PNG files with transparency"}},
+  "footage-analysis": {"about": "find cuts and good shots in recordings", "components": ["vision-env"], "skill": "analyze-video", "fallback": {"quality": "choose the cuts by looking at contact sheets, which is slower and less exact"}},
+  "react-video": {"about": "Remotion compositions", "components": ["remotion"], "engine": "remotion", "note": "Remotion has its own licence: free for individuals and small companies only",
+   "fallback": {"use": ["diagrams"], "quality": "the same picture built with HyperFrames; no React components"}}
+ },
+ "languages": {
+  "en": ["kokoro-model", "kokoro-voices", "whisper", "whisper-model-en"],
+  "de": ["piper-env", "piper-de", "whisper", "whisper-model-multi", "kokoro-model"],
+  "es fr it pt hi": ["kokoro-model", "kokoro-voices", "whisper", "whisper-model-multi"],
+  "ja zh": ["kokoro-model", "kokoro-voices", "whisper", "whisper-model-multi"]
+ },
+ "language_notes": {"ja zh": "pronunciation is less reliable; listen before using it", "es fr it pt hi": "not tested by this project"},
+ "risk": {
+  "creative": {"about": "fiction, opinion, advertisement with claims of the user", "leave_out": {"concept": "part of the brief in a simple creative film"}},
+  "factual": {"about": "states facts that can be wrong", "independent_review": "recommended"},
+  "technical": {"about": "explains a mechanism, science, health, safety, money or law", "independent_review": "recommended", "early_review": true}
+ },
+ "budgets": {
+  "fast": {"repair_rounds": 1, "previews": 2, "looks": 2}, "standard": {"repair_rounds": 2, "previews": 3, "looks": 3}, "high": {"repair_rounds": 3, "previews": 4, "looks": 5}
+ },
+ "words_per_second": 2.6,
+ "limits": {"shortest": 5, "longest": 600, "note": "longer than 10 minutes was never tried"},
+ "jobs": {
+  "brief": {"goal": "Write down what the film is for, and find out whether it states facts", "write": ["production/BRIEF.md", "production/SOURCES.md"], "accept": ["audience, platform, length, tone, language and must-haves are named", "the premise of the request was questioned"]},
+  "concept": {"goal": "Decide the idea, palette and type", "read": ["production/BRIEF.md"], "write": ["production/CONCEPT.md"], "accept": ["the idea fits in two sentences"]},
+  "script": {"goal": "Write the narration", "read": ["production/BRIEF.md", "production/SOURCES.md"], "write": ["production/narration_script.json", "production/SOURCES.md"], "accept": ["every segment has evidence or is listed as free of claims"]},
+  "voice": {"goal": "Speak the script and time the scenes to it", "read": [], "write": [], "accept": ["almost every word was matched"], "command": "studio voice {p}"},
+  "storyboard": {"goal": "Say for each scene what a stranger sees", "read": ["production/narration_script.json", "production/scene_times.json"], "write": ["production/STORYBOARD.md"], "accept": ["times, picture, text on screen, motion and sound per scene"]},
+  "claims": {"goal": "Settle the claims and say what each scene shows, from the sources, before anything is animated", "read": ["production/SOURCES.md", "production/STORYBOARD.md", "production/scene_specs.json"], "write": ["production/scene_specs.json", "production/SOURCES.md"], "accept": ["no listed problem is left"], "command": "studio next {p}"},
+  "early-review": {"goal": "Have the claims and the scene specification checked before anything is animated", "read": [], "write": [], "accept": ["the user decided", "if they agreed: production/INDEPENDENT_REVIEW.md accepts the packet"]},
+  "scenes": {"goal": "Build the scenes, look at them with `studio look`, correct, then make the first preview", "read": ["production/STORYBOARD.md", "index.html"], "write": ["compositions/", "meta.json"], "accept": ["you looked at the poses before the preview", "the preview has no open problem"], "command": "studio produce {p} --preview-only"},
+  "preview": {"goal": "Make a preview of the changed scenes", "read": [], "write": [], "accept": ["the preview has no open problem"], "command": "studio produce {p} --preview-only"},
+  "repair": {"goal": "Fix these problems, all in one round, then make one new preview", "read": [], "write": ["compositions/"], "accept": ["no listed problem is left"], "command": "studio produce {p} --preview-only"},
+  "review": {"goal": "Look at every sheet of the preview and write down the verdict", "read": ["production/STORYBOARD.md"], "write": ["production/REVIEW.md"], "accept": ["the record names the file, all sheets, every judged point and the open P0"], "command": "studio review {p} --preview"},
+  "final": {"goal": "Render the accepted preview in full quality", "read": [], "write": [], "accept": ["the file is in exports/ and passed validation"], "command": "studio produce {p}"},
+  "qa": {"goal": "Look at the final file and write its own record", "read": [], "write": ["production/REVIEW.md"], "accept": ["the record names the final file"], "command": "studio review {p}"},
+  "licences": {"goal": "List every asset that is not from this repository", "read": [], "write": ["production/ASSETS.md"], "accept": ["source and licence per asset, or a sentence that there are none"]},
+  "delivered": {"goal": "Close the production and tell the user what was not checked", "read": ["production/QA.md"], "write": [], "accept": ["the user knows the state of the film and what nobody verified"], "command": "studio next {p} --done delivered"}
+ },
+ "recover": {
+  "brief": "No source can be opened: write Uncertain: with the reason, or leave the claim out", "script": "Refused: correct the script to what the source says. Never bend the evidence",
+  "voice": "Words not matched: respell the word in text and run it again; only changed parts are made again", "storyboard": "Refused: write the missing line of the creative plan",
+  "claims": "A claim that no source carries is taken out of the script", "scenes": "Stopped by the scene check: the message names file and line. Interrupted: the same command continues",
+  "preview": "Interrupted: the same command continues", "repair": "Each problem names scene, element, expected and measured value; `studio qa {p} --json` has all fields. Do not read the program for that. A lowered specification needs a reason and an independent decision",
+  "review": "Something is wrong in a frame: write it as P0 with Open P0: 1, then `studio next {p}`", "final": "Interrupted: the same command continues; the accepted preview stays accepted", "qa": "The final differs from the preview: write it as P0", "delivered": "Refused: the message names the open stage"
+ },
+ "essentials": {
+  "reel": {"script": ["the first sentence is the hook; it works without sound", "end on a payoff or a question, not on a logo"],
+   "storyboard": ["the first frame shows the hook: never black, never a logo", "a new visual beat every 2 to 4 s: another distance, place or state, not only another title"],
+   "scenes": ["text stays inside x 132 to 948 and y 340 to 1330, captions sit at about y 1180 to 1300; the picture fills the whole frame"]},
+  "voiceover": {"voice": ["never present a generated voice as a real person", "--voice, --lang and --speed are remembered; short sentences sound better"]},
+  "review-video": {"review": ["frames: hook on the first one; nothing blank, clipped, overlapping or unreadable; text stays 0.5 s plus 0.3 s per word; it does not look like its template", "factual films: compare each scene with SOURCES.md itself: arrows, directions, labels, order, sizes",
+    "you cannot hear the mix: write who listened, or nobody", "never count a sheet that you did not open; never answer the independent review yourself"],
+   "qa": ["look at the final file itself: cuts, first and last frame", "you cannot hear the mix: write who listened, or nobody"]},
+  "sound-design": {"scenes": ["every sound effect has a visible cause; the line Sound: decides, meta.json carries it out"]}
+ },
+ "skill_stages": {
+  "podcast": ["concept", "script", "scenes"], "stickman": ["concept", "script", "storyboard", "scenes"], "explainer": ["brief", "script", "storyboard", "scenes"], "commercial": ["brief", "script", "storyboard", "scenes"],
+  "animate": ["storyboard", "scenes"], "reel": ["script", "storyboard", "scenes"], "edit-footage": ["storyboard", "scenes"], "hyperframes": ["scenes", "repair"], "voiceover": ["voice"], "captions": [], "sound-design": ["scenes"],
+  "blender-scene": ["scenes"], "generate-image": ["scenes"], "analyze-video": ["storyboard"], "review-video": ["review", "qa"]
+ },
+ "job_notes": {"claims": "storyboard", "brief": "brief", "concept": "concept", "script": "script", "storyboard": "storyboard", "scenes": "scenes", "repair": "scenes", "review": "review", "qa": "review", "licences": "delivery", "delivered": "delivery"}
+}

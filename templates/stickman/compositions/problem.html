@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    .p-floor { position: absolute; left: 0; top: 1150px; width: 1080px; height: 770px; background: rgba(21,22,26,0.05); }
+    .p-ground { position: absolute; left: 60px; top: 1146px; width: 960px; height: 8px; border-radius: 4px; background: var(--ink); }
+    .p-label { position: absolute; left: 132px; font: 700 34px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .p-title { position: absolute; left: 128px; font: 400 118px/0.92 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+    
+    .p-env { position: absolute; width: 110px; height: 74px; }
+    #p-count { position: absolute; left: 128px; top: 380px; font: 700 140px/1 var(--font-mono); letter-spacing: -0.04em; color: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="p-env" viewBox="0 0 96 64"><rect x="3" y="3" width="90" height="58" rx="8" fill="#fff" stroke="#15161A" stroke-width="6"/>
+        <path d="M 6 8 L 48 38 L 90 8" fill="none" stroke="#15161A" stroke-width="6" stroke-linejoin="round"/></symbol></defs></svg>
+    <div class="p-floor"></div><div class="p-ground"></div>
+    
+    <div id="p-label" class="p-label" style="top:340px">New emails today</div>
+    <div id="p-count">0</div>
+    <svg id="p-sam" class="stick" data-layout-allow-overflow viewBox="-200 -230 400 400" width="760" height="760"
+      style="position:absolute; left:-50px; top:466px; --stick-ink:#15161A; --stick-accent:#DC4410; overflow:visible">
+      <g fill="none" stroke="var(--stick-ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <g id="p-sam-legL"><line x1="0" y1="0" x2="0" y2="65"/><g id="p-sam-shinL"><line x1="0" y1="65" x2="0" y2="130"/><line x1="0" y1="130" x2="-18" y2="130"/></g></g>
+        <g id="p-sam-legR"><line x1="0" y1="0" x2="0" y2="65"/><g id="p-sam-shinR"><line x1="0" y1="65" x2="0" y2="130"/><line x1="0" y1="130" x2="18" y2="130"/></g></g>
+        <g id="p-sam-body">
+          <line x1="0" y1="0" x2="0" y2="-100"/>
+          <path d="M -20 -98 L 20 -98 L 12 -78 Z" fill="var(--stick-accent)" stroke="var(--stick-accent)" stroke-width="6"/>
+          <g id="p-sam-armL"><line x1="0" y1="-98" x2="0" y2="-43"/><g id="p-sam-foreL"><line x1="0" y1="-43" x2="0" y2="10"/><circle cx="0" cy="14" r="8" fill="var(--stick-ink)"/></g></g>
+          <g id="p-sam-armR"><line x1="0" y1="-98" x2="0" y2="-43"/><g id="p-sam-foreR"><line x1="0" y1="-43" x2="0" y2="10"/><circle cx="0" cy="14" r="8" fill="var(--stick-ink)"/></g></g>
+          <g id="p-sam-head">
+            <circle cx="0" cy="-150" r="42" fill="var(--stick-ink)" stroke="none"/>
+            <circle id="p-sam-eyeL" cx="-14" cy="-157" r="6" fill="#fff" stroke="none"/>
+            <circle id="p-sam-eyeR" cx="14" cy="-157" r="6" fill="#fff" stroke="none"/>
+            <path id="p-sam-m-smile" d="M -15 -134 Q 0 -122 15 -134" stroke="#fff" stroke-width="5"/>
+            <ellipse id="p-sam-m-open" cx="0" cy="-130" rx="9" ry="10" fill="#fff" stroke="none" opacity="0"/>
+            <path id="p-sam-m-flat" d="M -12 -131 L 12 -131" stroke="#fff" stroke-width="5" opacity="0"/>
+            <path id="p-sam-m-frown" d="M -14 -126 Q 0 -136 14 -126" stroke="#fff" stroke-width="5" opacity="0"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <svg id="p-e0" class="p-env" viewBox="0 0 96 64" style="left:725px; top:1070px; transform: rotate(1deg)"><use href="#p-env"/></svg><svg id="p-e1" class="p-env" viewBox="0 0 96 64" style="left:584px; top:1071px; transform: rotate(10deg)"><use href="#p-env"/></svg><svg id="p-e2" class="p-env" viewBox="0 0 96 64" style="left:608px; top:1067px; transform: rotate(13deg)"><use href="#p-env"/></svg><svg id="p-e3" class="p-env" viewBox="0 0 96 64" style="left:589px; top:1018px; transform: rotate(-11deg)"><use href="#p-env"/></svg><svg id="p-e4" class="p-env" viewBox="0 0 96 64" style="left:579px; top:1025px; transform: rotate(3deg)"><use href="#p-env"/></svg><svg id="p-e5" class="p-env" viewBox="0 0 96 64" style="left:774px; top:1025px; transform: rotate(-9deg)"><use href="#p-env"/></svg><svg id="p-e6" class="p-env" viewBox="0 0 96 64" style="left:606px; top:972px; transform: rotate(3deg)"><use href="#p-env"/></svg><svg id="p-e7" class="p-env" viewBox="0 0 96 64" style="left:590px; top:971px; transform: rotate(-17deg)"><use href="#p-env"/></svg><svg id="p-e8" class="p-env" viewBox="0 0 96 64" style="left:674px; top:970px; transform: rotate(16deg)"><use href="#p-env"/></svg><svg id="p-e9" class="p-env" viewBox="0 0 96 64" style="left:858px; top:934px; transform: rotate(12deg)"><use href="#p-env"/></svg><svg id="p-e10" class="p-env" viewBox="0 0 96 64" style="left:859px; top:928px; transform: rotate(-21deg)"><use href="#p-env"/></svg><svg id="p-e11" class="p-env" viewBox="0 0 96 64" style="left:673px; top:934px; transform: rotate(11deg)"><use href="#p-env"/></svg><svg id="p-e12" class="p-env" viewBox="0 0 96 64" style="left:628px; top:884px; transform: rotate(2deg)"><use href="#p-env"/></svg><svg id="p-e13" class="p-env" viewBox="0 0 96 64" style="left:633px; top:880px; transform: rotate(-17deg)"><use href="#p-env"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    STICK.setup("p-sam", "stand");
+    SM.enter(tl, "#p-label", 0.05, { from: "left", dist: 40 });
+    SM.enter(tl, "#p-count", 0.1, { from: "up" });
+    SM.count(tl, "#p-count", 0, 1000, 0.3, 2.4, { ease: "power1.in" });
+    tl.set("#p-count", { textContent: "1,000" }, 2.72);
+    tl.to("#p-count", { scale: 1.08, transformOrigin: "0% 50%", duration: 0.14, yoyo: true, repeat: 1 }, 2.7);
+    tl.fromTo("#p-e0", { y: -1100, rotation: -39 }, { y: 0, rotation: 1, duration: 0.42, ease: "power2.in" }, 0.50);
+    tl.fromTo("#p-e1", { y: -1100, rotation: -30 }, { y: 0, rotation: 10, duration: 0.42, ease: "power2.in" }, 0.67);
+    tl.fromTo("#p-e2", { y: -1100, rotation: -27 }, { y: 0, rotation: 13, duration: 0.42, ease: "power2.in" }, 0.84);
+    tl.fromTo("#p-e3", { y: -1100, rotation: -51 }, { y: 0, rotation: -11, duration: 0.42, ease: "power2.in" }, 1.01);
+    tl.fromTo("#p-e4", { y: -1100, rotation: -37 }, { y: 0, rotation: 3, duration: 0.42, ease: "power2.in" }, 1.18);
+    tl.fromTo("#p-e5", { y: -1100, rotation: -49 }, { y: 0, rotation: -9, duration: 0.42, ease: "power2.in" }, 1.35);
+    tl.fromTo("#p-e6", { y: -1100, rotation: -37 }, { y: 0, rotation: 3, duration: 0.42, ease: "power2.in" }, 1.52);
+    tl.fromTo("#p-e7", { y: -1100, rotation: -57 }, { y: 0, rotation: -17, duration: 0.42, ease: "power2.in" }, 1.69);
+    tl.fromTo("#p-e8", { y: -1100, rotation: -24 }, { y: 0, rotation: 16, duration: 0.42, ease: "power2.in" }, 1.86);
+    tl.fromTo("#p-e9", { y: -1100, rotation: -28 }, { y: 0, rotation: 12, duration: 0.42, ease: "power2.in" }, 2.03);
+    tl.fromTo("#p-e10", { y: -1100, rotation: -61 }, { y: 0, rotation: -21, duration: 0.42, ease: "power2.in" }, 2.20);
+    tl.fromTo("#p-e11", { y: -1100, rotation: -29 }, { y: 0, rotation: 11, duration: 0.42, ease: "power2.in" }, 2.37);
+    tl.fromTo("#p-e12", { y: -1100, rotation: -38 }, { y: 0, rotation: 2, duration: 0.42, ease: "power2.in" }, 2.54);
+    tl.fromTo("#p-e13", { y: -1100, rotation: -57 }, { y: 0, rotation: -17, duration: 0.42, ease: "power2.in" }, 2.71);
+    STICK.pose(tl, "p-sam", "sad", 1.0, 0.5); STICK.face(tl, "p-sam", "frown", 1.0);
+    STICK.blink(tl, "p-sam", 1.8);
+    STICK.pose(tl, "p-sam", "shrug", 3.0, 0.35); STICK.face(tl, "p-sam", "flat", 3.0);
+    tl.to("#p-sam-head", { rotation: -10, svgOrigin: "0 -104", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.5);
+    window.__timelines["problem"] = tl;
+  </script>
+</template>

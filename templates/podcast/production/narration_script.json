@@ -1,0 +1,12 @@
+{"lang": "en",
+ "speakers": {"host": {"engine": "kokoro", "voice": "am_michael", "speed": 1.0},
+              "robot": {"engine": "kokoro", "voice": "bm_george", "speed": 1.08}},
+ "segments": [
+  {"id": "s1", "speaker": "host", "text": "Welcome to The Studio. I'm Alex.", "pause_after": 0.35},
+  {"id": "s2", "speaker": "robot", "text": "And I'm Kit, the robot who never needs coffee.", "pause_after": 0.35},
+  {"id": "s3", "speaker": "host", "text": "So how does one prompt become a whole video?", "pause_after": 0.35},
+  {"id": "s4", "speaker": "robot", "text": "Three steps. Write the script, record the voice, then build every scene around it.", "pause_after": 0.35,
+   "card": {"type": "steps", "kicker": "How it works", "title": "Prompt to video", "items": ["Write the script", "Record the voice", "Build the scenes"]}},
+  {"id": "s5", "speaker": "host", "text": "And what would you make first?", "pause_after": 0.2,
+   "card": {"type": "question", "kicker": "Your turn", "title": "What would you make first?"}}
+ ]}

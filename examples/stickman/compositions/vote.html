@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #14151C; color: #ECEAE4; font-family: var(--font-body); overflow: hidden; }
+    #d5-stage { position: absolute; inset: 0; }
+    .d5-floor { position: absolute; left: -400px; top: 1150px; width: 1880px; height: 1200px; background: #1D1E27; }
+    .d5-ground { position: absolute; left: -400px; top: 1146px; width: 1880px; height: 8px; background: #ECEAE4; }
+    #d5-q { position: absolute; left: 128px; top: 330px; width: 780px; font: 400 118px/0.92 var(--font-display); letter-spacing: -0.035em; text-transform: uppercase; }
+    .d5-card { position: absolute; left: 128px; width: 470px; height: 168px; border-radius: 28px; display: flex; align-items: center; gap: 28px; padding: 0 32px; font: 800 58px/1 var(--font-body); }
+    .d5-key { flex: none; width: 100px; height: 100px; border-radius: 50px; display: grid; place-items: center; font: 700 62px/1 var(--font-mono); }
+    #d5-a { top: 740px; background: #DC4410; color: #fff; } #d5-a .d5-key { background: #fff; color: #DC4410; }
+    #d5-b { top: 936px; background: #ECEAE4; color: #14151C; } #d5-b .d5-key { background: #14151C; color: #ECEAE4; }
+  </style>
+  <div id="root" data-composition-id="vote" data-width="1080" data-height="1920">
+    <div id="d5-stage" data-layout-allow-overflow>
+      <div class="d5-floor" data-layout-allow-overflow></div><div class="d5-ground" data-layout-allow-overflow></div>
+      <svg data-layout-allow-overflow viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute; left:0; top:0; overflow:visible"><path d="M 652 1154 L 948 1154 L 700 1560 L 300 1560 Z" fill="#2B2D3A" opacity="0.55"/><g fill="none" stroke="#2B2D3A" stroke-width="7" stroke-linecap="round"><path d="M 120 1420 l -8 -30 M 129 1420 l 2 -40 M 138 1420 l 12 -26"/><path d="M 880 1380 l -8 -30 M 889 1380 l 2 -40 M 898 1380 l 12 -26"/><path d="M 210 1690 l -8 -30 M 219 1690 l 2 -40 M 228 1690 l 12 -26"/><path d="M 700 1720 l -8 -30 M 709 1720 l 2 -40 M 718 1720 l 12 -26"/><path d="M 960 1640 l -8 -30 M 969 1640 l 2 -40 M 978 1640 l 12 -26"/></g></svg><svg id="d5-door" data-layout-allow-overflow viewBox="0 0 300 540" width="255.556" height="460" style="position:absolute; left:700px; top:690px; overflow:visible">
+        <rect x="8" y="8" width="284" height="532" rx="10" fill="#08090D"/>
+        <rect x="30" y="30" width="240" height="510" fill="#8E2F10"/>
+        <rect x="62" y="68" width="176" height="150" rx="8" fill="none" stroke="#08090D" stroke-width="9"/>
+        <rect x="62" y="372" width="176" height="126" rx="8" fill="none" stroke="#08090D" stroke-width="9"/>
+        <circle cx="238" cy="290" r="15" fill="#08090D"/><circle cx="238" cy="330" r="30" fill="#FFD27A" opacity="0.35"/>
+        <circle cx="238" cy="326" r="8" fill="#FFD27A"/><path d="M 238 326 L 230 350 L 246 350 Z" fill="#FFD27A"/>
+      </svg>
+    </div>
+    <div id="d5-q">What would you do?</div>
+    <div id="d5-a" class="d5-card"><div class="d5-key">A</div><div>Open it</div></div>
+    <div id="d5-b" class="d5-card"><div class="d5-key">B</div><div>Run</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    SM.enter(tl, "#d5-q", 0.05, { from: "up" });
+    SM.enter(tl, "#d5-a", 0.6, { from: "left", dist: 120 });
+    SM.enter(tl, "#d5-b", 1.0, { from: "left", dist: 120 });
+    tl.fromTo("#d5-door", { rotation: 0, transformOrigin: "50% 100%" }, { rotation: 1.4, duration: 0.06, yoyo: true, repeat: 5 }, 1.7);
+    tl.to("#d5-a", { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.4);
+    tl.to("#d5-b", { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.8);
+    tl.fromTo("#d5-door", { rotation: 0 }, { rotation: 1.4, duration: 0.06, yoyo: true, repeat: 5 }, 3.4);
+    window.__timelines["vote"] = tl;
+  </script>
+</template>

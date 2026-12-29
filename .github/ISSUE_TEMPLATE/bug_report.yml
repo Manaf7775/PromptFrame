@@ -1,0 +1,25 @@
+name: Something does not work
+description: Setup, rendering or a wrong result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please look at docs/TROUBLESHOOTING.md first. Remove your user name from paths and never post keys."
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Include the command or your prompt, and the full error message.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of "studio doctor"
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Output of "studio version"

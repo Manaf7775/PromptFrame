@@ -1,0 +1,95 @@
+{
+ "lang": "en",
+ "speakers": {
+  "host": {
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 1.0
+  },
+  "robot": {
+   "engine": "kokoro",
+   "voice": "bm_george",
+   "speed": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "s1",
+   "speaker": "host",
+   "text": "Welcome to The Studio. Today, passwords.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "s2",
+   "speaker": "robot",
+   "text": "My favourite topic. I have never forgotten one.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "s3",
+   "speaker": "host",
+   "text": "So what makes one strong? Symbols, right?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "s4",
+   "speaker": "robot",
+   "text": "Length. Compare eight random characters with five random words.",
+   "pause_after": 0.3,
+   "card": {
+    "type": "compare",
+    "kicker": "Which is stronger?",
+    "title": "Short or long?",
+    "left": [
+     "8 characters",
+     "k7#Lq!2z"
+    ],
+    "right": [
+     "5 words",
+     "lamp river cactus violin moss"
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "speaker": "robot",
+   "text": "The five words have over four thousand times more combinations.",
+   "pause_after": 0.35,
+   "card": {
+    "type": "stat",
+    "kicker": "In numbers",
+    "title": "More combinations",
+    "value": "4,000×",
+    "note": "5 words from a list of 7,776 against 8 random keyboard characters"
+   }
+  },
+  {
+   "id": "s6",
+   "speaker": "host",
+   "text": "And I could actually remember them.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "s7",
+   "speaker": "robot",
+   "text": "Three rules. Make it long, make it random, and never use it twice.",
+   "pause_after": 0.35,
+   "card": {
+    "type": "steps",
+    "kicker": "Remember",
+    "title": "Three rules",
+    "items": [
+     "Make it long",
+     "Make it random",
+     "Never use it twice"
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "speaker": "host",
+   "text": "So, how long is yours? Wait. Don't tell me.",
+   "pause_after": 0.2
+  }
+ ]
+}

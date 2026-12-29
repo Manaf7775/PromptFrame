@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #l-label { position: absolute; left: 132px; top: 340px; font: 700 34px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    #l-stage { position: absolute; left: 40px; top: 470px; width: 560px; height: 620px; perspective: 2400px; }
+    #l-iso { position: absolute; left: 70px; top: 120px; width: 400px; height: 400px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
+    .l-plane { position: absolute; inset: 0; border-radius: 30px; border: 7px solid var(--ink); transform-style: preserve-3d; }
+    #l-p1 { background: var(--panel);
+      background-image: linear-gradient(var(--ink) 0 0), linear-gradient(var(--ink) 0 0), linear-gradient(var(--accent) 0 0);
+      background-size: 60% 9%, 40% 9%, 34% 34%; background-position: 14% 18%, 14% 34%, 80% 76%; background-repeat: no-repeat; }
+    #l-p2 { background: var(--accent);
+      background-image: repeating-linear-gradient(90deg, #ffffff 0 18px, transparent 18px 40px);
+      background-size: 76% 30%; background-position: 50% 50%; background-repeat: no-repeat; }
+    #l-p3 { background: var(--ink);
+      background-image: linear-gradient(#ffffff 0 0), linear-gradient(var(--accent) 0 0);
+      background-size: 56% 12%, 24% 12%; background-position: 20% 76%, 84% 76%; background-repeat: no-repeat; }
+    .l-tag { position: absolute; left: 610px; font: 800 46px/1 var(--font-body); opacity: 0; display: flex; align-items: center; gap: 18px; }
+    .l-dot { width: 26px; height: 26px; border-radius: 13px; border: 6px solid var(--ink); }
+    #l-clock { position: absolute; left: 610px; top: 1030px; font: 700 28px/1 var(--font-mono); color: var(--muted); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="layers" data-width="1080" data-height="1920">
+    <div id="l-label">The layers</div>
+    <div id="l-stage" data-layout-allow-overflow>
+      <div id="l-iso">
+        <div id="l-p1" class="l-plane"></div>
+        <div id="l-p2" class="l-plane"></div>
+        <div id="l-p3" class="l-plane"></div>
+      </div>
+    </div>
+    <div id="l-t3" class="l-tag" style="top:560px"><span class="l-dot" style="background:var(--ink)"></span>Captions</div>
+    <div id="l-t2" class="l-tag" style="top:740px"><span class="l-dot" style="background:var(--accent)"></span>Sound</div>
+    <div id="l-t1" class="l-tag" style="top:920px"><span class="l-dot" style="background:var(--panel)"></span>Scenes</div>
+    <div id="l-clock">one clock · 30 fps</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    SM.enter(tl, "#l-label", 0.05, { from: "left", dist: 40 });
+    // planes fall into the stack one by one (z = height above the floor), then spread so each layer reads
+    const Z = { "#l-p1": 0, "#l-p2": 90, "#l-p3": 180 };
+    Object.entries(Z).forEach(([sel, z], i) => {
+      tl.fromTo(sel, { z: z + 700, opacity: 0 }, { z, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.25 + i * 0.45);
+      SM.enter(tl, `#l-t${i + 1}`, 0.45 + i * 0.45, { from: "left", dist: 50 });
+    });
+    tl.to("#l-p2", { z: 150, duration: 0.6, ease: "power2.inOut" }, 2.0);
+    tl.to("#l-p3", { z: 300, duration: 0.6, ease: "power2.inOut" }, 2.0);
+    tl.to("#l-iso", { rotationZ: -35, duration: 2.6, ease: "sine.inOut" }, 1.9);
+    SM.enter(tl, "#l-clock", 2.6, { from: "up", dist: 30 });
+    // lock: the stack snaps together on the same clock
+    tl.to(["#l-p2", "#l-p3"], { z: (i) => [90, 180][i], duration: 0.35, ease: "back.out(1.6)" }, 3.6);
+    window.__timelines["layers"] = tl;
+  </script>
+</template>

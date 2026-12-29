@@ -1,0 +1,18 @@
+/* PromptFrame shared tokens — see DESIGN.md. Use class="theme-<name>" on #root. */
+/* Local font files (SIL OFL, fonts/OFL-*.txt). Declared here because the HyperFrames render compiler only
+   auto-fetches families it finds in the compositions, not ones reached through var(--font-*). */
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Archivo Black"; src: url("fonts/ArchivoBlack-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 100 800; font-display: block; }
+:root {
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-s: 14px; --radius-m: 28px; --radius-l: 48px;
+  --font-display: "Archivo Black", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --safe-left: 132px; --safe-right: 948px; --safe-top: 340px; --safe-bottom: 1330px; --caption-top: 1240px;
+}
+.theme-studio { --ground: #16181d; --ink: #f4f1ea; --accent: #ff7a1a; --second: #3fe0ff; --muted: #9a958c; --panel: #23262e; }
+.theme-paper  { --ground: #eceae4; --ink: #15161a; --accent: #dc4410; --second: #1f6feb; --muted: #6b6a66; --panel: #ffffff; }
+.theme-signal { --ground: #ffd400; --ink: #0b0b0c; --accent: #0b0b0c; --second: #ffffff; --muted: #5c5200; --panel: #0b0b0c; }
+.theme-field  { --ground: #0e3b2e; --ink: #f2efe6; --accent: #c6f432; --second: #f2efe6; --muted: #8fb3a4; --panel: #164d3d; }

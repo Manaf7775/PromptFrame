@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #f-label { position: absolute; left: 132px; top: 340px; font: 700 34px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .f-node { position: absolute; left: 150px; width: 660px; height: 124px; border: 6px solid var(--ink); border-radius: 26px; background: var(--panel);
+      display: flex; align-items: center; gap: 28px; padding: 0 28px; opacity: 0; }
+    .f-num { flex: none; width: 76px; height: 76px; border-radius: 38px; background: var(--ink); color: var(--ground); display: grid; place-items: center; font: 700 40px/1 var(--font-mono); }
+    .f-txt { font: 800 54px/1 var(--font-body); }
+    .f-sub { margin-left: auto; font: 700 28px/1 var(--font-mono); color: var(--muted); text-transform: uppercase; }
+    #f-arrows { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="flow" data-width="1080" data-height="1920">
+    <div id="f-label">The pipeline</div>
+    <svg id="f-arrows" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+      <g fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        <path id="f-a1" d="M 480 538 L 480 594 M 462 576 L 480 594 L 498 576" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path id="f-a2" d="M 480 718 L 480 774 M 462 756 L 480 774 L 498 756" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path id="f-a3" d="M 480 898 L 480 954 M 462 936 L 480 954 L 498 936" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </g>
+    </svg>
+    <!-- Edit the four steps here (text + short tag); keep 1–2 words per step -->
+    <div id="f-n1" class="f-node" style="top:414px"><div class="f-num">1</div><div class="f-txt">Prompt</div><div class="f-sub">you</div></div>
+    <div id="f-n2" class="f-node" style="top:594px"><div class="f-num">2</div><div class="f-txt">Script</div><div class="f-sub">writer</div></div>
+    <div id="f-n3" class="f-node" style="top:774px"><div class="f-num">3</div><div class="f-txt">Voice</div><div class="f-sub">kokoro</div></div>
+    <div id="f-n4" class="f-node" style="top:954px"><div class="f-num">4</div><div class="f-txt">Animation</div><div class="f-sub">scenes</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    SM.enter(tl, "#f-label", 0.05, { from: "left", dist: 40 });
+    const C = { accent: "#DC4410", ink: "#15161A", panel: "#FFFFFF", ground: "#ECEAE4", muted: "#6B6A66" };  // paper theme (tokens.css)
+    const step = 1.25;
+    for (let i = 1; i <= 4; i++) {
+      const t = 0.2 + (i - 1) * step;
+      SM.enter(tl, `#f-n${i}`, t, { from: "up", dist: 40 });
+      // the active step turns accent, the previous one settles back
+      tl.to(`#f-n${i}`, { backgroundColor: C.accent, borderColor: C.accent, color: "#ffffff", duration: 0.2 }, t + 0.15);
+      tl.to(`#f-n${i} .f-num`, { backgroundColor: "#ffffff", color: C.accent, duration: 0.2 }, t + 0.15);
+      tl.to(`#f-n${i} .f-sub`, { color: "#ffffff", duration: 0.2 }, t + 0.15);
+      if (i > 1) {
+        tl.to(`#f-n${i - 1}`, { backgroundColor: C.panel, borderColor: C.ink, color: C.ink, duration: 0.25 }, t + 0.15);
+        tl.to(`#f-n${i - 1} .f-num`, { backgroundColor: C.ink, color: C.ground, duration: 0.25 }, t + 0.15);
+        tl.to(`#f-n${i - 1} .f-sub`, { color: C.muted, duration: 0.25 }, t + 0.15);
+      }
+      if (i < 4) SM.draw(tl, `#f-a${i}`, t + step - 0.4, 0.35);
+    }
+    window.__timelines["flow"] = tl;
+  </script>
+</template>

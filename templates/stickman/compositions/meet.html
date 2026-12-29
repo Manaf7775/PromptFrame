@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    .m-floor { position: absolute; left: 0; top: 1150px; width: 1080px; height: 770px; background: rgba(21,22,26,0.05); }
+    .m-ground { position: absolute; left: 60px; top: 1146px; width: 960px; height: 8px; border-radius: 4px; background: var(--ink); }
+    .m-label { position: absolute; left: 132px; font: 700 34px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .m-title { position: absolute; left: 128px; font: 400 118px/0.92 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+    
+    #m-inbox { position: absolute; left: 640px; top: 760px; width: 250px; height: 170px; }
+    #m-badge { position: absolute; left: 780px; top: 724px; min-width: 120px; height: 84px; padding: 0 22px; border-radius: 42px;
+      background: var(--accent); color: #fff; font: 700 52px/84px var(--font-mono); text-align: center; }
+  </style>
+  <div id="root" data-composition-id="meet" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="m-env" viewBox="0 0 96 64"><rect x="3" y="3" width="90" height="58" rx="8" fill="#fff" stroke="#15161A" stroke-width="6"/>
+        <path d="M 6 8 L 48 38 L 90 8" fill="none" stroke="#15161A" stroke-width="6" stroke-linejoin="round"/></symbol></defs></svg>
+    <div class="m-floor"></div><div class="m-ground"></div>
+    
+    <div id="m-label" class="m-label" style="top:340px">Episode 01</div>
+    <div id="m-title" class="m-title" style="top:392px"><span id="m-t1" style="display:inline-block">Meet</span> <span id="m-t2" style="display:inline-block;color:var(--accent)">Sam.</span></div>
+    <svg id="m-sam" class="stick" data-layout-allow-overflow viewBox="-200 -230 400 400" width="760" height="760"
+      style="position:absolute; left:20px; top:466px; --stick-ink:#15161A; --stick-accent:#DC4410; overflow:visible">
+      <g fill="none" stroke="var(--stick-ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <g id="m-sam-legL"><line x1="0" y1="0" x2="0" y2="65"/><g id="m-sam-shinL"><line x1="0" y1="65" x2="0" y2="130"/><line x1="0" y1="130" x2="-18" y2="130"/></g></g>
+        <g id="m-sam-legR"><line x1="0" y1="0" x2="0" y2="65"/><g id="m-sam-shinR"><line x1="0" y1="65" x2="0" y2="130"/><line x1="0" y1="130" x2="18" y2="130"/></g></g>
+        <g id="m-sam-body">
+          <line x1="0" y1="0" x2="0" y2="-100"/>
+          <path d="M -20 -98 L 20 -98 L 12 -78 Z" fill="var(--stick-accent)" stroke="var(--stick-accent)" stroke-width="6"/>
+          <g id="m-sam-armL"><line x1="0" y1="-98" x2="0" y2="-43"/><g id="m-sam-foreL"><line x1="0" y1="-43" x2="0" y2="10"/><circle cx="0" cy="14" r="8" fill="var(--stick-ink)"/></g></g>
+          <g id="m-sam-armR"><line x1="0" y1="-98" x2="0" y2="-43"/><g id="m-sam-foreR"><line x1="0" y1="-43" x2="0" y2="10"/><circle cx="0" cy="14" r="8" fill="var(--stick-ink)"/></g></g>
+          <g id="m-sam-head">
+            <circle cx="0" cy="-150" r="42" fill="var(--stick-ink)" stroke="none"/>
+            <circle id="m-sam-eyeL" cx="-14" cy="-157" r="6" fill="#fff" stroke="none"/>
+            <circle id="m-sam-eyeR" cx="14" cy="-157" r="6" fill="#fff" stroke="none"/>
+            <path id="m-sam-m-smile" d="M -15 -134 Q 0 -122 15 -134" stroke="#fff" stroke-width="5"/>
+            <ellipse id="m-sam-m-open" cx="0" cy="-130" rx="9" ry="10" fill="#fff" stroke="none" opacity="0"/>
+            <path id="m-sam-m-flat" d="M -12 -131 L 12 -131" stroke="#fff" stroke-width="5" opacity="0"/>
+            <path id="m-sam-m-frown" d="M -14 -126 Q 0 -136 14 -126" stroke="#fff" stroke-width="5" opacity="0"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <svg id="m-inbox" viewBox="0 0 96 64"><use href="#m-env"/></svg>
+    <div id="m-badge">99+</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    STICK.setup("m-sam", "stand");
+    gsap.set("#m-sam", { x: -760 });
+    tl.to("#m-sam", { x: 0, duration: 1.0, ease: "power1.out" }, 0.05);
+    STICK.walk(tl, "m-sam", 0.05, 1.05, 0.25);
+    SM.enter(tl, "#m-label", 0.1, { from: "left", dist: 40 });
+    SM.enter(tl, "#m-t1", 0.15, { from: "up", blur: 8 });
+    SM.enter(tl, "#m-t2", 0.35, { from: "up", blur: 8 });
+    STICK.wave(tl, "m-sam", 1.1, 2.0, 0.18);
+    STICK.blink(tl, "m-sam", 1.5);
+    SM.pop(tl, "#m-inbox", 1.75);
+    SM.pop(tl, "#m-badge", 1.95, { ease: "back.out(3)" });
+    STICK.pose(tl, "m-sam", "surprised", 2.05, 0.25); STICK.face(tl, "m-sam", "surprised", 2.05);
+    tl.to("#m-badge", { scale: 1.18, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.45);
+    STICK.blink(tl, "m-sam", 2.9);
+    window.__timelines["meet"] = tl;
+  </script>
+</template>

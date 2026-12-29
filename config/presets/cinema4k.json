@@ -1,0 +1,4 @@
+{ "name": "Cinematic 4K", "width": 3840, "height": 2160, "aspect": "16:9", "fps": 24, "fps_alt": 30,
+  "video": "H.264 High yuv420p (or HEVC for archive)", "audio": "AAC 48 kHz stereo", "loudness_lufs": -16, "true_peak_dbtp": -1,
+  "safe": { "top": 108, "bottom": 2052, "left": 192, "right": 3648 }, "caption_top": 1800, "caption_size": 120,
+  "render": "hyperframes render -q delivery (software GL: expect ~4x the 1080p render time; keep 3D scenes light)" }

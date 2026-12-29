@@ -1,0 +1,22 @@
+{
+ "id": "stickman",
+ "name": "Stickman story: four scenes with a cliffhanger vote",
+ "theme": "paper",
+ "music": {
+  "style": "calm"
+ },
+ "sfx_on_cuts": "whoosh",
+ "scene_lead": 0.25,
+ "tail": 1.4,
+ "captions": {
+  "style": "ink",
+  "ink": "#15161A",
+  "accent": "#DC4410",
+  "top": 1176,
+  "size": 66
+ },
+ "keep_text": [{"text": "Your call", "reason": "closing question of this story format"}],
+ "formats": [
+  "vertical"
+ ]
+}

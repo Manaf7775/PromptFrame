@@ -1,0 +1,30 @@
+{
+ "lang": "en",
+ "segments": [
+  {
+   "id": "found",
+   "text": "Sam was walking home, and found a door. Just a door, in the middle of nowhere.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "knock",
+   "text": "No house behind it. So Sam knocked, just for fun.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "answer",
+   "text": "And then, something knocked back.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "light",
+   "text": "Light came through the keyhole. And someone was looking out.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "vote",
+   "text": "Would you open it, or run? Comment A or B.",
+   "pause_after": 0.3
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-body); color: var(--ink); }
+    #o-title { position: absolute; left: 96px; top: 300px; width: 888px; padding: 40px 48px 44px; border-radius: 32px; background: var(--ground); }
+    #o-show { font: 400 112px/0.92 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+    #o-show b { color: var(--accent); font-weight: 400; }
+    #o-ep { margin-top: 18px; font: 700 34px/1 var(--font-mono); color: var(--muted); letter-spacing: 0.02em; }
+    .o-lt { position: absolute; left: 96px; top: 1032px; display: flex; align-items: stretch; height: 132px; opacity: 0; }
+    .o-bar { width: 14px; border-radius: 7px; background: var(--accent); }
+    .o-lt.robot .o-bar { background: var(--second); }
+    .o-box { margin-left: 16px; padding: 18px 30px; border-radius: 22px; background: var(--ground); }
+    .o-name { font: 800 54px/1 var(--font-body); }
+    .o-role { margin-top: 12px; font: 700 28px/1 var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    #o-end { position: absolute; left: 96px; top: 236px; width: 888px; padding: 40px 48px; border-radius: 32px; background: var(--accent); color: #111; opacity: 0; }
+    #o-end-1 { font: 700 34px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+    #o-end-2 { margin-top: 16px; font: 400 88px/0.95 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920">
+    <div id="o-title"><div id="o-show">The <b>Studio</b></div><div id="o-ep">Episode 01</div></div>
+    <div id="o-lt-host" class="o-lt host"><div class="o-bar"></div><div class="o-box"><div class="o-name">Host</div><div class="o-role">Host</div></div></div>
+    <div id="o-lt-robot" class="o-lt robot"><div class="o-bar"></div><div class="o-box"><div class="o-name">Robot</div><div class="o-role">Co-host</div></div></div>
+    <div id="o-end"><div id="o-end-1">Next episode</div><div id="o-end-2">See you there</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const CAST = window.CAST || {}, SHOW = window.SHOW || {}, SEG = window.SEGMENTS || [], TOTAL = window.TOTAL || 20;
+    // Static text from the cast table (set once, not timed)
+    if (SHOW.name) { const w = SHOW.name.split(" "); document.querySelector("#o-show").innerHTML = w.slice(0, -1).join(" ") + " <b>" + w[w.length - 1] + "</b>"; }
+    if (SHOW.episode) document.querySelector("#o-ep").textContent = SHOW.episode;
+    for (const k of ["host", "robot"]) if (CAST[k]) {
+      document.querySelector("#o-lt-" + k + " .o-name").textContent = CAST[k].name;
+      document.querySelector("#o-lt-" + k + " .o-role").textContent = CAST[k].role;
+    }
+    // Title card over the cold open (wide shot)
+    const firstCut = SEG.length > 1 ? SEG[1].start - 0.15 : 2.6;
+    SM.enter(tl, "#o-show", 0.15, { from: "up", blur: 8 });
+    SM.enter(tl, "#o-ep", 0.4, { from: "left", dist: 40 });
+    SM.exit(tl, "#o-title", Math.max(1.6, firstCut - 0.25), { to: "up", dist: 120 });
+    // Lower third the first time each speaker talks after the title card
+    const seen = {};
+    SEG.forEach((g, i) => {
+      if (!g.speaker || seen[g.speaker] || i === 0) return;
+      seen[g.speaker] = true;
+      const t0 = g.start + 0.15, t1 = Math.min(g.end - 0.1, t0 + 2.8);
+      SM.enter(tl, "#o-lt-" + g.speaker, t0, { from: "left", dist: 60 });
+      SM.exit(tl, "#o-lt-" + g.speaker, Math.max(t0 + 1.2, t1), { to: "left", dist: 60, blur: false });
+    });
+    // End card over the final wide shot
+    SM.pop(tl, "#o-end", Math.max(0.5, TOTAL - 2.2), { from: 0.85 });
+    tl.to({}, { duration: 0.01 }, TOTAL - 0.02);
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>

@@ -1,0 +1,49 @@
+# Everything the studio downloads, renders or records stays in these ignored folders.
+/workspace/
+/.studio-local/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/settings.local.json
+
+# Python, Node, Blender, editor noise
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.hyperframes/
+*.blend1
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Media and model weights never belong in Git
+*.mp4
+*.mov
+*.webm
+*.wav
+*.safetensors
+*.gguf
+*.onnx
+*.pth
+*.ckpt
+*.mkv
+*.avi
+*.mp3
+*.flac
+*.m4a
+*.pt
+*.bin
+*.blend
+*.zip
+*.7z
+*.exe
+*.dll

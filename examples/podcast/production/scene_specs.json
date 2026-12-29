@@ -1,0 +1,15 @@
+{"scenes": [
+ {
+  "id": "overlays",
+  "purpose": "Title, names of the two speakers, end card",
+  "meaning": "Each name tag appears while that speaker talks",
+  "no_checks": "text panels only; the reviewer compares each name tag with the person who is talking"
+ },
+ {
+  "id": "cards",
+  "purpose": "The key facts of the talk",
+  "meaning": "The comparison, the result and the three rules appear while they are spoken",
+  "claims": ["s4", "s5", "s7"],
+  "no_checks": "text cards only; the figures are checked against SOURCES.md"
+ }
+]}

@@ -1,0 +1,10 @@
+name: Idea
+description: A template, skill or feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to make, and what is missing?
+    validations:
+      required: true

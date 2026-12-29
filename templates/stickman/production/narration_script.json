@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "id": "meet",
+   "text": "Meet Sam. Sam has a very full inbox.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "problem",
+   "text": "A thousand new emails every morning. Where do you even start?",
+   "pause_after": 0.5
+  },
+  {
+   "id": "idea",
+   "text": "Then Kit shows up with one simple idea: let a robot sort them.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "vote",
+   "text": "So what should Sam do next? Comment A or B.",
+   "pause_after": 0.3
+  }
+ ]
+}

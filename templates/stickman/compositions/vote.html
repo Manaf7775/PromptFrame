@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    .v-floor { position: absolute; left: 0; top: 1150px; width: 1080px; height: 770px; background: rgba(21,22,26,0.05); }
+    .v-ground { position: absolute; left: 60px; top: 1146px; width: 960px; height: 8px; border-radius: 4px; background: var(--ink); }
+    .v-label { position: absolute; left: 132px; font: 700 34px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .v-title { position: absolute; left: 128px; font: 400 118px/0.92 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+    
+    #v-q { position: absolute; left: 128px; top: 392px; width: 780px; font: 400 96px/0.95 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+    .v-card { position: absolute; left: 128px; width: 560px; height: 176px; border-radius: 28px; display: flex; align-items: center; gap: 30px; padding: 0 34px;
+      font: 800 54px/1.05 var(--font-body); }
+    .v-key { flex: none; width: 104px; height: 104px; border-radius: 52px; display: grid; place-items: center; font: 700 64px/1 var(--font-mono); }
+    #v-a { top: 760px; background: var(--accent); color: #fff; }  #v-a .v-key { background: #fff; color: var(--accent); }
+    #v-b { top: 964px; background: var(--ink); color: var(--ground); }  #v-b .v-key { background: var(--ground); color: var(--ink); }
+    #v-cta { position: absolute; left: 128px; top: 1170px; font: 700 44px/1 var(--font-mono); color: var(--ink); }
+  </style>
+  <div id="root" data-composition-id="vote" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="v-env" viewBox="0 0 96 64"><rect x="3" y="3" width="90" height="58" rx="8" fill="#fff" stroke="#15161A" stroke-width="6"/>
+        <path d="M 6 8 L 48 38 L 90 8" fill="none" stroke="#15161A" stroke-width="6" stroke-linejoin="round"/></symbol></defs></svg>
+    <div class="v-floor"></div><div class="v-ground"></div>
+    
+    <div id="v-label" class="v-label" style="top:340px">Your call</div>
+    <div id="v-q">What should Sam do next?</div>
+    <div id="v-a" class="v-card"><div class="v-key">A</div><div>Automate it</div></div>
+    <div id="v-b" class="v-card"><div class="v-key">B</div><div>Delete everything</div></div>
+    <svg id="v-sam" class="stick" data-layout-allow-overflow viewBox="-200 -230 400 400" width="440" height="440"
+      style="position:absolute; left:630px; top:734px; --stick-ink:#15161A; --stick-accent:#DC4410; overflow:visible">
+      <g fill="none" stroke="var(--stick-ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <g id="v-sam-legL"><line x1="0" y1="0" x2="0" y2="65"/><g id="v-sam-shinL"><line x1="0" y1="65" x2="0" y2="130"/><line x1="0" y1="130" x2="-18" y2="130"/></g></g>
+        <g id="v-sam-legR"><line x1="0" y1="0" x2="0" y2="65"/><g id="v-sam-shinR"><line x1="0" y1="65" x2="0" y2="130"/><line x1="0" y1="130" x2="18" y2="130"/></g></g>
+        <g id="v-sam-body">
+          <line x1="0" y1="0" x2="0" y2="-100"/>
+          <path d="M -20 -98 L 20 -98 L 12 -78 Z" fill="var(--stick-accent)" stroke="var(--stick-accent)" stroke-width="6"/>
+          <g id="v-sam-armL"><line x1="0" y1="-98" x2="0" y2="-43"/><g id="v-sam-foreL"><line x1="0" y1="-43" x2="0" y2="10"/><circle cx="0" cy="14" r="8" fill="var(--stick-ink)"/></g></g>
+          <g id="v-sam-armR"><line x1="0" y1="-98" x2="0" y2="-43"/><g id="v-sam-foreR"><line x1="0" y1="-43" x2="0" y2="10"/><circle cx="0" cy="14" r="8" fill="var(--stick-ink)"/></g></g>
+          <g id="v-sam-head">
+            <circle cx="0" cy="-150" r="42" fill="var(--stick-ink)" stroke="none"/>
+            <circle id="v-sam-eyeL" cx="-14" cy="-157" r="6" fill="#fff" stroke="none"/>
+            <circle id="v-sam-eyeR" cx="14" cy="-157" r="6" fill="#fff" stroke="none"/>
+            <path id="v-sam-m-smile" d="M -15 -134 Q 0 -122 15 -134" stroke="#fff" stroke-width="5"/>
+            <ellipse id="v-sam-m-open" cx="0" cy="-130" rx="9" ry="10" fill="#fff" stroke="none" opacity="0"/>
+            <path id="v-sam-m-flat" d="M -12 -131 L 12 -131" stroke="#fff" stroke-width="5" opacity="0"/>
+            <path id="v-sam-m-frown" d="M -14 -126 Q 0 -136 14 -126" stroke="#fff" stroke-width="5" opacity="0"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    STICK.setup("v-sam", "think"); STICK.face(null, "v-sam", "flat");
+    SM.enter(tl, "#v-label", 0.05, { from: "left", dist: 40 });
+    SM.enter(tl, "#v-q", 0.15, { from: "up", blur: 8 });
+    SM.enter(tl, "#v-a", 0.9, { from: "left", dist: 120 });
+    SM.enter(tl, "#v-b", 1.1, { from: "left", dist: 120 });
+    STICK.blink(tl, "v-sam", 1.4);
+    STICK.pose(tl, "v-sam", "shrug", 2.4, 0.3); STICK.face(tl, "v-sam", "smile", 2.4);
+    tl.to("#v-a", { scale: 1.05, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, 3.0);
+    tl.to("#v-b", { scale: 1.05, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, 3.4);
+    STICK.pose(tl, "v-sam", "think", 3.9, 0.35);
+    STICK.blink(tl, "v-sam", 4.6);
+    window.__timelines["vote"] = tl;
+  </script>
+</template>

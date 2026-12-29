@@ -1,0 +1,4 @@
+{ "name": "Horizontal YouTube", "width": 1920, "height": 1080, "aspect": "16:9", "fps": 30, "fps_alt": 60,
+  "video": "H.264 High yuv420p", "audio": "AAC 48 kHz stereo", "loudness_lufs": -14, "true_peak_dbtp": -1,
+  "safe": { "top": 54, "bottom": 1026, "left": 96, "right": 1824 }, "caption_top": 900, "caption_size": 64,
+  "render": "hyperframes render -q delivery" }

@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #7A270C; color: #ECEAE4; font-family: var(--font-body); overflow: hidden; }
+    #d4-stage { position: absolute; inset: 0; }
+    .d4-floor { position: absolute; left: -400px; top: 1150px; width: 1880px; height: 1200px; background: rgba(21,22,26,0.05); }
+    .d4-ground { position: absolute; left: -400px; top: 1146px; width: 1880px; height: 8px; background: #ECEAE4; }
+    #d4-door { position: absolute; inset: 0; background: #7A270C; }
+    .d4-pan { position: absolute; left: 90px; width: 900px; border: 22px solid #14151C; border-radius: 26px; }
+  </style>
+  <div id="root" data-composition-id="light" data-width="1080" data-height="1920">
+    <div id="d4-stage" data-layout-allow-overflow>
+      <div id="d4-door"></div>
+      <div class="d4-pan" style="top:-260px; height:480px"></div><div class="d4-pan" style="top:1330px; height:900px"></div>
+      <svg data-layout-allow-overflow viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute; left:0; top:0; overflow:visible">
+        <defs><clipPath id="d4-clip"><circle cx="540" cy="640" r="150"/><path d="M 540 640 L 420 1040 L 660 1040 Z"/></clipPath></defs>
+        <g id="d4-glow" opacity="0"><circle cx="540" cy="700" r="430" fill="#FFB648" opacity="0.16"/><circle cx="540" cy="690" r="310" fill="#FFC76B" opacity="0.24"/></g>
+        <circle cx="540" cy="640" r="176" fill="#14151C"/><path d="M 540 600 L 388 1066 L 692 1066 Z" fill="#14151C"/>
+        <g clip-path="url(#d4-clip)">
+          <rect x="380" y="480" width="320" height="580" fill="#0B0B0F"/>
+          <rect id="d4-lit" x="380" y="480" width="320" height="580" fill="#FFD27A" opacity="0"/>
+          <g id="d4-eye"><ellipse cx="540" cy="640" rx="128" ry="82" fill="#FFFFFF" stroke="#14151C" stroke-width="12"/>
+            <g id="d4-iris"><circle cx="540" cy="640" r="52" fill="#DC4410"/><circle cx="540" cy="640" r="26" fill="#14151C"/></g></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The keyhole lights up, then an eye rises into it, looks around and blinks.
+    tl.fromTo("#d4-stage", { scale: 1, transformOrigin: "50% 35%" }, { scale: 1.16, duration: 4.2, ease: "power1.inOut" }, 0);
+    tl.to("#d4-lit", { opacity: 1, duration: 1.1, ease: "power2.in" }, 0.35);
+    tl.to("#d4-glow", { opacity: 1, duration: 1.2, ease: "power2.in" }, 0.35);
+    tl.fromTo("#d4-eye", { y: 640 }, { y: 0, duration: 0.5, ease: "power3.out" }, 2.0);
+    tl.to("#d4-iris", { x: -40, duration: 0.2, ease: "power2.inOut" }, 2.75);
+    tl.to("#d4-iris", { x: 40, duration: 0.25, ease: "power2.inOut" }, 3.1);
+    tl.to("#d4-iris", { x: 0, duration: 0.15, ease: "power2.inOut" }, 3.5);
+    tl.fromTo("#d4-eye", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.06, duration: 0.09, yoyo: true, repeat: 1 }, 3.75);
+    window.__timelines["light"] = tl;
+  </script>
+</template>

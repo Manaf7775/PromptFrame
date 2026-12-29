@@ -1,0 +1,30 @@
+{
+ "lang": "en",
+ "segments": [
+  {
+   "id": "m1",
+   "text": "It starts with one prompt.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m2",
+   "text": "You get a script, a voice and a storyboard.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m3",
+   "text": "The scenes are code, so every frame is exact.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m4",
+   "text": "Music, captions and sound land on the beat.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m5",
+   "text": "PromptFrame. From prompt to production.",
+   "pause_after": 0.3
+  }
+ ]
+}

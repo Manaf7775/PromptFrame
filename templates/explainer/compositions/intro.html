@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #h-label { position: absolute; left: 132px; top: 340px; font: 700 34px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    #h-title { position: absolute; left: 128px; top: 392px; width: 780px; font: 400 104px/0.94 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+    .h-w { display: inline-block; }
+    #h-title .h-acc { color: var(--accent); }
+    #h-box { position: absolute; left: 132px; top: 900px; width: 816px; height: 150px; border: 6px solid var(--ink); border-radius: 28px; background: var(--panel);
+      display: flex; align-items: center; padding: 0 36px; gap: 22px; }
+    #h-prompt { font: 700 40px/1.2 var(--font-mono); color: var(--ink); white-space: nowrap; overflow: hidden; }
+    #h-caret { width: 6px; height: 54px; background: var(--accent); flex: none; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="h-label">How it works</div>
+    <div id="h-title"><span class="h-w" id="h-w1">One prompt.</span> <span class="h-w h-acc" id="h-w2">One video?</span></div>
+    <div id="h-box"><div id="h-prompt">&nbsp;</div><div id="h-caret"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 is the thumbnail: the question is already on screen.
+    SM.enter(tl, "#h-box", 0.7, { from: "up", dist: 60 });
+    SM.type(tl, "#h-prompt", "make a 20 s video about…", 0.95, 26);
+    tl.to("#h-caret", { opacity: 0, duration: 0.01, yoyo: true, repeat: 3, repeatDelay: 0.32 }, 2.0);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

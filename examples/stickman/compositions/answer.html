@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #14151C; color: #ECEAE4; font-family: var(--font-body); overflow: hidden; }
+    #d3-stage { position: absolute; inset: 0; }
+    .d3-floor { position: absolute; left: -400px; top: 1150px; width: 1880px; height: 1200px; background: #1D1E27; }
+    .d3-ground { position: absolute; left: -400px; top: 1146px; width: 1880px; height: 8px; background: #ECEAE4; }
+    .d3-k { position: absolute; left: 128px; font: 400 170px/0.9 var(--font-display); text-transform: uppercase; letter-spacing: -0.04em; color: #ECEAE4; }
+    #d3-moon { position: absolute; left: 880px; top: 230px; width: 100px; height: 100px; border-radius: 60px; background: #ECEAE4; }
+  </style>
+  <div id="root" data-composition-id="answer" data-width="1080" data-height="1920">
+    <div id="d3-moon"></div>
+    <div id="d3-k1" class="d3-k" style="top:330px">Knock.</div>
+    <div id="d3-k2" class="d3-k" style="top:480px; color:#FF6A35">Knock.</div>
+    <div id="d3-stage" data-layout-allow-overflow>
+      <div class="d3-floor" data-layout-allow-overflow></div><div class="d3-ground" data-layout-allow-overflow></div>
+      <svg data-layout-allow-overflow viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute; left:0; top:0; overflow:visible"><path d="M 652 1154 L 948 1154 L 700 1560 L 300 1560 Z" fill="#2B2D3A" opacity="0.55"/><g fill="none" stroke="#2B2D3A" stroke-width="7" stroke-linecap="round"><path d="M 120 1420 l -8 -30 M 129 1420 l 2 -40 M 138 1420 l 12 -26"/><path d="M 880 1380 l -8 -30 M 889 1380 l 2 -40 M 898 1380 l 12 -26"/><path d="M 210 1690 l -8 -30 M 219 1690 l 2 -40 M 228 1690 l 12 -26"/><path d="M 700 1720 l -8 -30 M 709 1720 l 2 -40 M 718 1720 l 12 -26"/><path d="M 960 1640 l -8 -30 M 969 1640 l 2 -40 M 978 1640 l 12 -26"/></g></svg><svg id="d3-door" data-layout-allow-overflow viewBox="0 0 300 540" width="300" height="540" style="position:absolute; left:650px; top:610px; overflow:visible">
+        <rect x="8" y="8" width="284" height="532" rx="10" fill="#08090D"/>
+        <rect x="30" y="30" width="240" height="510" fill="#8E2F10"/>
+        <rect x="62" y="68" width="176" height="150" rx="8" fill="none" stroke="#08090D" stroke-width="9"/>
+        <rect x="62" y="372" width="176" height="126" rx="8" fill="none" stroke="#08090D" stroke-width="9"/>
+        <circle cx="238" cy="290" r="15" fill="#08090D"/>
+        <circle cx="238" cy="326" r="8" fill="#08090D"/><path d="M 238 326 L 230 350 L 246 350 Z" fill="#08090D"/>
+      </svg><svg id="d3-sam" class="stick" data-layout-allow-overflow viewBox="-200 -230 400 400" width="560" height="560"
+        style="position:absolute; left:150px; top:646px; --stick-ink:#ECEAE4; --stick-accent:#FF6A35; overflow:visible">
+        <g fill="none" stroke="var(--stick-ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+          <g id="d3-sam-legL"><line x1="0" y1="0" x2="0" y2="65"/><g id="d3-sam-shinL"><line x1="0" y1="65" x2="0" y2="130"/><line x1="0" y1="130" x2="-18" y2="130"/></g></g>
+          <g id="d3-sam-legR"><line x1="0" y1="0" x2="0" y2="65"/><g id="d3-sam-shinR"><line x1="0" y1="65" x2="0" y2="130"/><line x1="0" y1="130" x2="18" y2="130"/></g></g>
+          <g id="d3-sam-body">
+            <line x1="0" y1="0" x2="0" y2="-100"/>
+            <path d="M -20 -98 L 20 -98 L 12 -78 Z" fill="var(--stick-accent)" stroke="var(--stick-accent)" stroke-width="6"/>
+            <g id="d3-sam-armL"><line x1="0" y1="-98" x2="0" y2="-43"/><g id="d3-sam-foreL"><line x1="0" y1="-43" x2="0" y2="10"/><circle cx="0" cy="14" r="8" fill="var(--stick-ink)"/></g></g>
+            <g id="d3-sam-armR"><line x1="0" y1="-98" x2="0" y2="-43"/><g id="d3-sam-foreR"><line x1="0" y1="-43" x2="0" y2="10"/><circle cx="0" cy="14" r="8" fill="var(--stick-ink)"/></g></g>
+            <g id="d3-sam-head">
+              <circle cx="0" cy="-150" r="42" fill="var(--stick-ink)" stroke="none"/>
+              <circle id="d3-sam-eyeL" cx="-14" cy="-157" r="6" fill="#14151C" stroke="none"/>
+              <circle id="d3-sam-eyeR" cx="14" cy="-157" r="6" fill="#14151C" stroke="none"/>
+              <path id="d3-sam-m-smile" d="M -15 -134 Q 0 -122 15 -134" stroke="#14151C" stroke-width="5"/>
+              <ellipse id="d3-sam-m-open" cx="0" cy="-130" rx="9" ry="10" fill="#14151C" stroke="none" opacity="0"/>
+              <path id="d3-sam-m-flat" d="M -12 -131 L 12 -131" stroke="#14151C" stroke-width="5" opacity="0"/>
+              <path id="d3-sam-m-frown" d="M -14 -126 Q 0 -136 14 -126" stroke="#14151C" stroke-width="5" opacity="0"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    STICK.setup("d3-sam", "hips"); STICK.face(null, "d3-sam", "smile");
+    STICK.blink(tl, "d3-sam", 0.5);
+    [1.55, 2.05].forEach((t, i) => {
+      tl.fromTo("#d3-door", { x: 0, rotation: 0, transformOrigin: "50% 100%" }, { x: 12, rotation: 1.2, duration: 0.05, yoyo: true, repeat: 3 }, t);
+      tl.fromTo("#d3-k" + (i + 1), { x: 60, scale: 1.5, opacity: 0, transformOrigin: "0% 50%" }, { x: 0, scale: 1, opacity: 1, duration: 0.14, ease: "power4.out" }, t);
+      tl.fromTo("#d3-stage", { y: 0 }, { y: 10, duration: 0.05, yoyo: true, repeat: 1 }, t);
+    });
+    STICK.pose(tl, "d3-sam", "surprised", 1.62, 0.12); STICK.face(tl, "d3-sam", "surprised", 1.62);
+    tl.to("#d3-sam", { x: -90, duration: 0.3, ease: "power3.out" }, 2.1);
+    tl.fromTo("#d3-sam-body", { x: 0 }, { x: 4, duration: 0.06, yoyo: true, repeat: 11 }, 2.45);
+    window.__timelines["answer"] = tl;
+  </script>
+</template>

@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #ECEAE4; color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #a-sky { position: absolute; left: 0; top: 0; width: 1080px; height: 1130px; background: #2F7BEA; }
+    #a-sun { position: absolute; left: 690px; top: 770px; width: 250px; height: 250px; border-radius: 125px; background: #FFFFFF; }
+    #a-t { position: absolute; left: 124px; top: 330px; font: 400 148px/0.92 var(--font-display); letter-spacing: -0.04em; text-transform: uppercase; color: #fff; }
+    #a-tag { position: absolute; left: 132px; top: 868px; font: 700 40px/1.3 var(--font-mono); color: #fff; }
+  </style>
+  <div id="root" data-composition-id="ask" data-width="1080" data-height="1920">
+    <div id="a-sky"></div><div class="x-floor" data-layout-allow-overflow style="position:absolute; left:0; top:1130px; width:1080px; height:790px; background:#23402E"></div><div id="a-sun"></div>
+    <div id="a-t"><div>Why is</div><div>the sky</div><div>blue?</div></div>
+    <div id="a-tag">sunlight is white</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 is the thumbnail: the question is already on screen.
+    tl.fromTo("#a-sun", { scale: 0.9 }, { scale: 1.08, duration: 3, ease: "sine.inOut" }, 0);
+    SM.enter(tl, "#a-tag", 1.5, { from: "left", dist: 80 });
+    window.__timelines["ask"] = tl;
+  </script>
+</template>

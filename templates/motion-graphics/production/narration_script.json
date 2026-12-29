@@ -1,0 +1,6 @@
+{"segments": [
+ {"id": "hook", "text": "Stop scrolling. This was made from one prompt.", "pause_after": 0.4},
+ {"id": "stat", "text": "Fifteen stages, from the idea to the finished file.", "pause_after": 0.4},
+ {"id": "list", "text": "Type, shapes and rhythm, all on the beat.", "pause_after": 0.4},
+ {"id": "cta", "text": "Your turn. Write the prompt.", "pause_after": 0.3}
+]}

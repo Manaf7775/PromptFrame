@@ -1,0 +1,10 @@
+{
+ "title": "The Studio: Passwords",
+ "profile": "standard",
+ "template": "podcast",
+ "prompt": "Make a short vertical podcast episode about strong passwords: a human host and a robot co-host, funny but correct, with topic cards for the key facts.",
+ "needs": [
+  "blender",
+  "rhubarb"
+ ]
+}

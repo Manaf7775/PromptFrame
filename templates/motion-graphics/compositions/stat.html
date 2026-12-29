@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #s-num { position: absolute; left: 108px; top: 300px; font: 400 400px/0.9 var(--font-display); letter-spacing: -0.05em; }
+    #s-lab { position: absolute; left: 128px; top: 700px; font: 400 96px/1 var(--font-display); text-transform: uppercase; letter-spacing: -0.03em; }
+    #s-grid { position: absolute; left: 128px; top: 860px; width: 760px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .s-cell { height: 84px; border-radius: 14px; background: var(--ink); transform-origin: 50% 100%; }
+  </style>
+  <div id="root" data-composition-id="stat" data-width="1080" data-height="1920">
+    <div id="s-num">15</div>
+    <div id="s-lab">stages</div>
+    <div id="s-grid"><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div><div class="s-cell"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // One block per production stage (brief ... delivered), filling in step with the number.
+    SM.count(tl, "#s-num", 1, 15, 0.1, 1.4, { ease: "none" });
+    tl.fromTo("#s-num", { scale: 1 }, { scale: 1.06, transformOrigin: "0% 100%", duration: 0.1, yoyo: true, repeat: 1 }, 1.5);
+    SM.enter(tl, "#s-lab", 0.3, { from: "left", dist: 100, dur: 0.25 });
+    tl.fromTo(".s-cell", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.16, ease: "power4.out", stagger: 0.1 }, 0.1);
+    window.__timelines["stat"] = tl;
+  </script>
+</template>

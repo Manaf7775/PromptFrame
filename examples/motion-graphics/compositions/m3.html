@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #C6F432; color: #0E3B2E; font-family: var(--font-body); overflow: hidden; }
+    #n3-t { position: absolute; left: 110px; top: 130px; font: 400 150px/0.92 var(--font-display); letter-spacing: -0.045em; text-transform: uppercase; }
+    .n3-f { position: absolute; width: 126px; height: 126px; border-radius: 18px; background: #0E3B2E; }
+    #n3-h { position: absolute; left: 100px; top: 490px; width: 146px; height: 146px; border-radius: 26px; border: 10px solid #FF7A45; }
+  </style>
+  <div id="root" data-composition-id="m3" data-width="1920" data-height="1080">
+    <div id="n3-t"><div>Scenes are code.</div><div>Every frame exact.</div></div>
+    <div class="n3-f" style="left:110px; top:500px"></div><div class="n3-f" style="left:252px; top:500px"></div><div class="n3-f" style="left:394px; top:500px"></div><div class="n3-f" style="left:536px; top:500px"></div><div class="n3-f" style="left:678px; top:500px"></div><div class="n3-f" style="left:820px; top:500px"></div><div class="n3-f" style="left:962px; top:500px"></div><div class="n3-f" style="left:1104px; top:500px"></div><div class="n3-f" style="left:1246px; top:500px"></div><div class="n3-f" style="left:1388px; top:500px"></div><div class="n3-f" style="left:1530px; top:500px"></div><div class="n3-f" style="left:1672px; top:500px"></div><div class="n3-f" style="left:110px; top:642px"></div><div class="n3-f" style="left:252px; top:642px"></div><div class="n3-f" style="left:394px; top:642px"></div><div class="n3-f" style="left:536px; top:642px"></div><div class="n3-f" style="left:678px; top:642px"></div><div class="n3-f" style="left:820px; top:642px"></div><div class="n3-f" style="left:962px; top:642px"></div><div class="n3-f" style="left:1104px; top:642px"></div><div class="n3-f" style="left:1246px; top:642px"></div><div class="n3-f" style="left:1388px; top:642px"></div><div class="n3-f" style="left:1530px; top:642px"></div><div class="n3-f" style="left:1672px; top:642px"></div>
+    <div id="n3-h"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The frames fill one by one; the playhead steps along them.
+    tl.fromTo("#n3-t", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power4.out" }, 0.1);
+    document.querySelectorAll(".n3-f").forEach((n, i) => {
+      const t = 0.4 + i * 0.125;
+      tl.fromTo(n, { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power3.out" }, t);
+      if (i % 5 === 4) tl.to(n, { backgroundColor: "#FF7A45", duration: 0.05 }, t + 0.1);
+      tl.set("#n3-h", { x: (i % 12) * 142, y: Math.floor(i / 12) * 142 }, t);
+    });
+    window.__timelines["m3"] = tl;
+  </script>
+</template>

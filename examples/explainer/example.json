@@ -1,0 +1,7 @@
+{
+ "title": "Why is the sky blue?",
+ "profile": "minimal",
+ "template": "explainer",
+ "prompt": "Explain in about 30 seconds why the sky is blue and sunsets are red. Clear diagrams, correct physics, for curious beginners.",
+ "needs": []
+}

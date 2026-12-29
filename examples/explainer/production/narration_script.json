@@ -1,0 +1,30 @@
+{
+ "lang": "en",
+ "segments": [
+  {
+   "id": "ask",
+   "text": "Why is the sky blue, when sunlight is white?",
+   "pause_after": 0.5
+  },
+  {
+   "id": "split",
+   "text": "White light is really a mix of every colour, and each colour has its own wavelength.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "scatter",
+   "text": "When it hits the air, tiny molecules scatter blue light far more than red. Almost six times more.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "sunset",
+   "text": "At sunset, light crosses much more air. The blue is scattered away, and the red reaches you.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "outro",
+   "text": "So the air paints the sky. It's called Rayleigh scattering.",
+   "pause_after": 0.3
+  }
+ ]
+}

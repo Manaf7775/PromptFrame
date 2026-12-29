@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #n5-w { position: absolute; left: 110px; top: 190px; font: 400 290px/0.88 var(--font-display); letter-spacing: -0.05em; text-transform: uppercase; }
+    #n5-s { position: absolute; left: 124px; top: 730px; font: 700 58px/1 var(--font-body); }
+    #n5-p { position: absolute; left: 1560px; top: 190px; width: 250px; height: 250px; border-radius: 125px; background: #C6F432; }
+    #n5-tri { position: absolute; left: 1648px; top: 255px; width: 0; height: 0; border-top: 60px solid transparent; border-bottom: 60px solid transparent; border-left: 100px solid #0E3B2E; }
+  </style>
+  <div id="root" data-composition-id="m5" data-width="1920" data-height="1080">
+    <div id="n5-w"><div>Prompt</div><div>Frame</div></div>
+    <div id="n5-s">From prompt to production.</div>
+    <div id="n5-p"></div><div id="n5-tri"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#n5-w", { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power4.out" }, 0.1);
+    SM.pop(tl, "#n5-p", 0.5, { dur: 0.4 }); SM.pop(tl, "#n5-tri", 0.6, { dur: 0.35 });
+    SM.enter(tl, "#n5-s", 1.0, { from: "left", dist: 80 });
+    window.__timelines["m5"] = tl;
+  </script>
+</template>

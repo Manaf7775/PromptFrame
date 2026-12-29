@@ -1,0 +1,6 @@
+{"segments": [
+ {"id": "intro", "text": "How does one prompt become a finished video?", "pause_after": 0.5},
+ {"id": "flow", "text": "First, the prompt becomes a script. The script becomes a voice. And the voice drives the animation.", "pause_after": 0.5},
+ {"id": "layers", "text": "Then the layers stack up: scenes, sound and captions, all locked to one clock.", "pause_after": 0.5},
+ {"id": "outro", "text": "Render once, and the video is done.", "pause_after": 0.3}
+]}

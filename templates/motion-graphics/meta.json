@@ -1,0 +1,22 @@
+{
+ "id": "motion-graphics",
+ "name": "Motion graphics: kinetic type on the beat",
+ "theme": "signal",
+ "music": {
+  "style": "energetic",
+  "bpm": 120
+ },
+ "sfx_on_cuts": "whoosh",
+ "scene_lead": 0.2,
+ "tail": 1.2,
+ "captions": {
+  "style": "panel",
+  "ink": "#FFFFFF",
+  "accent": "#FFD400",
+  "top": 1240,
+  "size": 62
+ },
+ "formats": [
+  "vertical"
+ ]
+}

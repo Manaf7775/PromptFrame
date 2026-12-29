@@ -1,0 +1,22 @@
+{
+ "id": "explainer",
+ "name": "Why is the sky blue?",
+ "formats": [
+  "vertical"
+ ],
+ "theme": "paper",
+ "music": {
+  "style": "tech",
+  "db": -12
+ },
+ "sfx_on_cuts": "whoosh",
+ "scene_lead": 0.25,
+ "tail": 1.5,
+ "captions": {
+  "style": "panel",
+  "ink": "#FFFFFF",
+  "accent": "#FFC94D",
+  "top": 1176,
+  "size": 60
+ }
+}

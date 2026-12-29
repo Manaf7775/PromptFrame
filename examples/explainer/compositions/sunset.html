@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #e-sky { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #2F7BEA; }
+    #e-dusk { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #E4692B; opacity: 0; }
+    #e-t { position: absolute; left: 124px; top: 330px; font: 400 104px/0.95 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; color: #fff; }
+    #e-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .e-l { position: absolute; font: 700 42px/1.2 var(--font-mono); color: #fff; }
+  </style>
+  <div id="root" data-composition-id="sunset" data-width="1080" data-height="1920">
+    <div id="e-sky"></div><div id="e-dusk"></div>
+    <div id="e-t"><div>At sunset,</div><div>more air</div></div>
+    <svg id="e-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+      <circle cx="540" cy="2030" r="1130" fill="#FFFFFF" opacity="0.28"/><circle cx="540" cy="2030" r="940" fill="#23402E"/>
+      <path id="e-short" d="M 540 700 L 540 1086" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="e-long" d="M -10 1086 L 524 1086" stroke="#FFE08A" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <circle id="e-sun" cx="540" cy="680" r="62" fill="#FFF3C4"/><circle id="e-sun2" cx="56" cy="1086" r="62" fill="#FFD24D" opacity="0"/>
+      <circle cx="540" cy="1086" r="18" fill="#FFFFFF"/></svg>
+    <div id="e-l1" class="e-l" style="left:640px; top:800px">noon:<br>short path</div>
+    <div id="e-l2" class="e-l" style="left:132px; top:900px">sunset:<br>long path</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    SM.draw(tl, "#e-short", 0.2, 0.4);
+    SM.enter(tl, "#e-l1", 0.3, { from: "left", dist: 30 });
+    tl.to("#e-dusk", { opacity: 1, duration: 1.6, ease: "sine.inOut" }, 1.1);
+    tl.to(["#e-sun", "#e-short", "#e-l1"], { opacity: 0.25, duration: 0.6 }, 1.2);
+    tl.to("#e-sun2", { opacity: 1, duration: 0.4 }, 1.3);
+    SM.draw(tl, "#e-long", 1.5, 1.4, "none");
+    SM.enter(tl, "#e-l2", 1.8, { from: "left", dist: 30 });
+    window.__timelines["sunset"] = tl;
+  </script>
+</template>

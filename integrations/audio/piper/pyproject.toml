@@ -1,0 +1,10 @@
+[project]
+name = "ai-studio-piper"
+version = "0.1.0"
+description = "Piper text to speech, installed as a separate program (GPL-3.0-or-later)"
+requires-python = "==3.12.*"
+dependencies = ["piper-tts>=1.8.0"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]

@@ -1,0 +1,23 @@
+{
+ "id": "motion-graphics",
+ "name": "PromptFrame reel",
+ "formats": [
+  "youtube"
+ ],
+ "theme": "field",
+ "music": {
+  "style": "energetic",
+  "bpm": 120,
+  "db": -9
+ },
+ "sfx_on_cuts": "whoosh",
+ "scene_lead": 0.2,
+ "tail": 1.6,
+ "captions": {
+  "style": "panel",
+  "ink": "#FFFFFF",
+  "accent": "#C6F432",
+  "top": 900,
+  "size": 56
+ }
+}

@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    .n1 { position: absolute; left: 110px; font: 400 330px/0.86 var(--font-display); letter-spacing: -0.05em; text-transform: uppercase; }
+    #n1-bar { position: absolute; left: 0; top: 440px; width: 1920px; height: 330px; background: #C6F432; transform-origin: 0% 50%; }
+  </style>
+  <div id="root" data-composition-id="m1" data-width="1920" data-height="1080">
+    <div id="n1-a" class="n1" style="top:120px">One</div>
+    <div id="n1-bar"></div>
+    <div id="n1-b" class="n1" style="top:462px; color:#0E3B2E">prompt.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Beats are 0.5 s apart (120 BPM). "One" is on screen from the first frame.
+    tl.fromTo("#n1-a", { scale: 1, transformOrigin: "0% 100%" }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1 }, 0.25);
+    tl.fromTo("#n1-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power4.out" }, 0.5);
+    tl.fromTo("#n1-b", { x: -900, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power4.out" }, 0.6);
+    window.__timelines["m1"] = tl;
+  </script>
+</template>

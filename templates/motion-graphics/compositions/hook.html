@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); overflow: hidden; }
+    .k-word { position: absolute; left: 124px; font: 400 236px/0.86 var(--font-display); letter-spacing: -0.045em; text-transform: uppercase; transform-origin: 0% 100%; }
+    #k-bar { position: absolute; left: 0; top: 860px; width: 1080px; height: 190px; background: var(--ink); transform-origin: 0% 50%; }
+    #k-in { position: absolute; left: 124px; top: 884px; font: 400 128px/1 var(--font-display); color: var(--ground); letter-spacing: -0.03em; text-transform: uppercase; }
+    #k-dot { position: absolute; left: 820px; top: 380px; width: 150px; height: 150px; border-radius: 75px; background: var(--ink); }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="k-dot"></div>
+    <div id="k-w1" class="k-word" style="top:360px">Stop</div>
+    <div id="k-w2" class="k-word" style="top:560px; font-size:132px">scrolling.</div>
+    <div id="k-bar"></div>
+    <div id="k-in">One prompt</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 = thumbnail: STOP is already on screen. Everything else lands on 0.5 s beats (120 BPM music).
+    tl.fromTo("#k-w2", { x: -1100 }, { x: 0, duration: 0.22, ease: "power4.out" }, 0.5);
+    tl.to("#k-dot", { scale: 1.25, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, 0.5);
+    tl.fromTo("#k-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power4.out" }, 1.0);
+    tl.fromTo("#k-in", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "power4.out" }, 1.15);
+    tl.to("#k-dot", { scale: 1.25, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, 1.5);
+    tl.to("#k-w1", { x: 40, duration: 0.08, yoyo: true, repeat: 1 }, 2.0);
+    tl.to("#k-dot", { scale: 1.25, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, 2.5);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

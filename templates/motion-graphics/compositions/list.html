@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); overflow: hidden; }
+    .l-blk { position: absolute; left: 0; width: 1080px; height: 230px; background: var(--ink); color: var(--ground); transform-origin: 0% 50%;
+      font: 400 170px/230px var(--font-display); letter-spacing: -0.04em; text-transform: uppercase; padding-left: 124px; }
+    .l-blk.alt { background: var(--second); color: var(--ink); }
+    #l-tick { position: absolute; left: 124px; top: 1080px; font: 700 34px/1 var(--font-mono); text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="list" data-width="1080" data-height="1920">
+    <div id="l-b1" class="l-blk" style="top:340px">Type.</div>
+    <div id="l-b2" class="l-blk alt" style="top:580px">Shapes.</div>
+    <div id="l-b3" class="l-blk" style="top:820px">Rhythm.</div>
+    <div id="l-tick">all on the beat · 120 bpm</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ["#l-b1", "#l-b2", "#l-b3"].forEach((s, i) => {
+      tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power4.out" }, 0.15 + i * 0.5);
+      tl.fromTo(s, { x: 0 }, { x: 24, duration: 0.07, yoyo: true, repeat: 1 }, 0.15 + i * 0.5 + 0.2);
+    });
+    SM.enter(tl, "#l-tick", 1.7, { from: "up", dist: 30 });
+    // invert the middle block on the next beat
+    tl.to("#l-b2", { backgroundColor: "#0B0B0C", color: "#FFD400", duration: 0.05 }, 2.15);
+    tl.to("#l-b2", { backgroundColor: "#FFFFFF", color: "#0B0B0C", duration: 0.05 }, 2.65);
+    window.__timelines["list"] = tl;
+  </script>
+</template>

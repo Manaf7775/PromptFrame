@@ -1,0 +1,13 @@
+# Scenes and repairs
+- Edit `compositions/<scene>.html`. Animations use scene-local seconds. Prefix element ids per scene. `studio voice` changes scene times in `index.html`, so read that file again after it.
+- When you rewrite `index.html`, keep the `wipes` element if scene changes shall be wipes; the studio keeps its scene table right. For a cut that is meant to be hard, put `data-cut="hard"` on the scene after it.
+- A film without narration keeps the `data-start` and `data-duration` that you write in `index.html`: scenes without gaps, and the root as long as the film. Keep the `mix` audio element if there is music or an effect.
+- The safe area is for text. The picture fills the frame.
+- Sounds go in `meta.json`, one cue per effect that the storyboard names: `"sfx": [{"sound":"click","scene":"s2","at":1.2,"db":-6,"event":"the lid closes"}]`. Built-in sounds are in `assets/sfx/`. If one is missing: `"fallback":"tick"`, or a stand-in with `"for":"<what it stands for>"`, or `"sfx_left_out":[{"sound":"rain","why":"…"}]`. The studio compares the plan with what was mixed.
+- `studio look <project>` when all scenes are drawn, **before** the first preview: a few poses per scene on one or two sheets, with the measured problems. It costs seconds and no preview. Open the sheets, answer its questions honestly, and correct meaning and composition now, all in one go. It shows only scenes that changed. It is your own look and never a review.
+- The preview command runs what changed (voice, 3D plate, soundtrack, scene check), measures, and draws only if nothing measurable is wrong. Fix every *stop*, all of them **before** the next try: a try after a wanting one is a repair round, and each full preview counts too.
+- What a viewer has to see needs contrast with what is really behind it, at every moment: letters 3:1, small ones 4.5:1, arrows and rays clearly another colour than their ground. Check the caption colours against every ground; a dark scene may need its own.
+- Scale a thing around its own centre (`transformOrigin: "50% 50%"`; in SVG `svgOrigin` with its own coordinates), or it flies away.
+- Each finding has a scene, an element, the expected and the measured value. That is enough to repair it. Do not read the program, and do not run `studio hf … check` yourself: the preview command does it at the right moment.
+- If picture and specification differ, correct the picture. Lowering the specification is recorded, needs a reason with a source, and somebody else has to agree. A waiver needs a reason in the file and appears in the report; do not use one to get past a finding.
+- When the budget is used up, stop and tell the user what is still wrong. Extend it only with their words.

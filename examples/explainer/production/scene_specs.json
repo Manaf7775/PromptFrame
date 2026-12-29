@@ -1,0 +1,48 @@
+{"scenes": [
+ {
+  "id": "ask",
+  "purpose": "Ask the question of the film",
+  "meaning": "A blue sky with a white sun: white light and yet a blue sky",
+  "claims": ["ask"],
+  "objects": {"sun": "#a-sun"},
+  "labels": [{"text": "sunlight is white", "selector": "#a-tag", "names": "sun"}],
+  "positions": [{"object": "sun", "y": [0, 0.6], "visible": true}]
+ },
+ {
+  "id": "split",
+  "purpose": "White light is a mix",
+  "meaning": "One white beam enters a prism on the left, six coloured waves leave it on the right",
+  "claims": ["split"],
+  "objects": {"beam": "#b-beam", "red": "#b-w0", "orange": "#b-w1", "yellow": "#b-w2", "green": "#b-w3", "blue": "#b-w4", "violet": "#b-w5"},
+  "labels": [{"text": "red", "selector": "#b-n0", "names": "red"}, {"text": "orange", "selector": "#b-n1", "names": "orange"}, {"text": "yellow", "selector": "#b-n2", "names": "yellow"}, {"text": "green", "selector": "#b-n3", "names": "green"}, {"text": "blue", "selector": "#b-n4", "names": "blue"}, {"text": "violet", "selector": "#b-n5", "names": "violet"}],
+  "positions": [{"object": "beam", "left_of": "green"}, {"object": "red", "above": "blue"}, {"object": "blue", "above": "violet"}],
+  "arrows": [{"selector": "#b-beam", "points": "right"}]
+ },
+ {
+  "id": "scatter",
+  "purpose": "Show how much more blue is scattered than red",
+  "meaning": "A blue wave hits an air molecule and leaves in every direction; two bars compare blue and red",
+  "claims": ["scatter"],
+  "objects": {"molecule": "#c-mol", "blue bar": "#c-b1", "red bar": "#c-b2"},
+  "labels": [{"text": "blue, 450 nm", "selector": "#c-n2", "names": "blue bar"}, {"text": "red, 700 nm: 1×", "selector": "#c-n3", "names": "red bar"}],
+  "values": [{"ratio": ["blue bar", "red bar"], "is": 5.9}],
+  "positions": [{"object": "molecule", "above": "blue bar"}]
+ },
+ {
+  "id": "sunset",
+  "purpose": "At sunset light crosses more air",
+  "meaning": "A short path from the high Sun at noon, a long path from the low Sun at sunset, both ending at the same place",
+  "claims": ["sunset"],
+  "objects": {"noon path": "#e-short", "sunset path": "#e-long"},
+  "labels": [{"text": "noon: short path", "selector": "#e-l1", "names": "noon path", "at": 1.0}, {"text": "sunset: long path", "selector": "#e-l2", "names": "sunset path"}],
+  "arrows": [{"selector": "#e-short", "points": "down"}, {"selector": "#e-long", "points": "right"}]
+ },
+ {
+  "id": "outro",
+  "purpose": "Give the effect its name",
+  "meaning": "The words Rayleigh scattering appear on a block, under the short answer",
+  "claims": ["outro"],
+  "objects": {"answer": "#g-t", "name": "#g-r"},
+  "positions": [{"object": "answer", "above": "name", "visible": true}]
+ }
+]}

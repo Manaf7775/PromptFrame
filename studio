@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# PromptFrame command layer for Git Bash (the shell Claude Code uses on Windows).
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) ;;
+  *) echo "PromptFrame currently supports Windows 10/11 only (see docs/COMPATIBILITY.md)." >&2; exit 3 ;;
+esac
+py=""
+if [ -n "${AI_STUDIO_WORKSPACE:-}" ]; then
+  py="$(cygpath -u "$AI_STUDIO_WORKSPACE")/envs/base/Scripts/python.exe"
+elif [ -f "$here/.studio-local/python.txt" ]; then
+  py="$(cygpath -u "$(cat "$here/.studio-local/python.txt")")"
+else
+  py="$here/workspace/envs/base/Scripts/python.exe"
+fi
+if [ ! -x "$py" ] || { [ "${1:-}" = "setup" ] && [[ " $* " == *" --workspace"* ]]; }; then
+  # First run or a new workspace: the Windows launcher installs the private Python. "call" keeps cmd from dropping the quotes.
+  MSYS2_ARG_CONV_EXCL='*' exec "$(cygpath -u "${SYSTEMROOT:-C:\\Windows}")/System32/cmd.exe" /d /c call "$(cygpath -w "$here/studio.cmd")" "$@"
+fi
+unset PYTHONPATH PYTHONHOME
+exec "$py" -X utf8 -s "$here/core/main.py" "$@"

@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); overflow: hidden; }
+    #a-title { position: absolute; left: 12%; top: 30%; width: 76%; font: 400 calc({{WIDTH}}px * 0.09)/0.95 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+    #a-title b { color: var(--accent); font-weight: 400; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="{{WIDTH}}" data-height="{{HEIGHT}}">
+    <div id="a-title">Your first <b>scene</b></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    SM.enter(tl, "#a-title", 0.1, { from: "up", blur: 8 });
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

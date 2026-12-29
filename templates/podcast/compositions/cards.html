@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-body); color: var(--ink); }
+    #d-panel { position: absolute; left: 80px; top: 280px; width: 920px; height: 560px; border-radius: 34px; background: #17161A; border: 2px solid rgba(255,255,255,0.08); opacity: 0; overflow: hidden; }
+    .d-card { position: absolute; left: 44px; top: 40px; width: 832px; height: 480px; opacity: 0; }
+    .d-kick { font: 700 30px/1 var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .d-title { margin-top: 18px; font: 400 60px/1.02 var(--font-display); letter-spacing: -0.02em; color: #F4F1EA; }
+    .d-list { position: absolute; left: 0; bottom: 0; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+    .d-item { display: flex; align-items: center; gap: 22px; height: 84px; padding: 0 24px; border-radius: 20px; background: #24232A; font: 700 40px/1 var(--font-body); color: #F4F1EA; }
+    .d-no { flex: none; width: 48px; height: 48px; border-radius: 24px; background: var(--accent); color: #111; font: 700 28px/48px var(--font-mono); text-align: center; }
+    .d-cols { position: absolute; left: 0; bottom: 0; width: 100%; display: flex; gap: 20px; }
+    .d-col { flex: 1; height: 290px; border-radius: 24px; background: #24232A; padding: 28px; font: 700 40px/1.2 var(--font-body); color: #F4F1EA; }
+    .d-col.win { background: var(--accent); color: #111; }
+    .d-lab { font: 700 30px/1 var(--font-mono); text-transform: uppercase; margin-bottom: 22px; }
+    .d-big { position: absolute; left: 0; bottom: 138px; font: 400 180px/0.9 var(--font-display); letter-spacing: -0.04em; color: var(--accent); }
+    .d-note { position: absolute; left: 0; bottom: 0; font: 700 40px/1.2 var(--font-body); color: #F4F1EA; }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="d-panel"></div>
+  </div>
+  <script>
+    // One card per narration segment that has a "card" (production/narration_script.json):
+    //   {"type": "steps",    "kicker": "How it works", "title": "...", "items": ["...", "..."]}      up to 3 items
+    //   {"type": "compare",  "title": "...", "left": ["Label", "text"], "right": ["Label", "text"]}  the right side is highlighted
+    //   {"type": "stat",     "title": "...", "value": "15", "note": "..."}
+    //   {"type": "question", "title": "..."}
+    const tl = gsap.timeline({ paused: true });
+    const SEG = (window.SEGMENTS || []), panel = document.querySelector("#d-panel");
+    const el = (cls, text) => { const e = document.createElement("div"); e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const runs = [];
+    SEG.forEach((g, i) => {
+      if (!g.card) return;
+      const c = g.card, card = el("d-card"); card.id = "d-c" + i;
+      card.append(el("d-kick", c.kicker || { steps: "Step by step", compare: "Compare", stat: "In numbers", question: "Question" }[c.type] || "Note"), el("d-title", c.title || ""));
+      if (c.type === "compare") {
+        const cols = el("d-cols");
+        [["left", ""], ["right", " win"]].forEach(([k, w]) => { const b = el("d-col d-part" + w); b.append(el("d-lab", c[k][0]), el("", c[k][1])); cols.append(b); });
+        card.append(cols);
+      } else if (c.type === "stat") {
+        card.append(el("d-big d-part", c.value), el("d-note d-part", c.note || ""));
+      } else if (c.items) {
+        const list = el("d-list");
+        c.items.slice(0, 3).forEach((t, n) => { const b = el("d-item d-part"); b.append(el("d-no", String(n + 1)), el("", t)); list.append(b); });
+        card.append(list);
+      }
+      panel.append(card);
+      const last = runs[runs.length - 1], end = SEG[i + 1] ? SEG[i + 1].start - 0.12 : g.end + 0.2;
+      if (last && last.index === i - 1) { last.index = i; last.end = end; } else runs.push({ index: i, start: Math.max(0, g.start - 0.12), end });
+      const t0 = Math.max(0, g.start - 0.12) + 0.08, id = "#d-c" + i;
+      tl.set(id, { opacity: 1 }, t0);
+      tl.fromTo(id + " .d-kick", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, t0 + 0.05);
+      tl.fromTo(id + " .d-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, t0 + 0.12);
+      const parts = card.querySelectorAll(".d-part").length;
+      if (parts) tl.fromTo(id + " .d-part", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", stagger: Math.min(0.9, (g.end - g.start) * 0.55 / parts) }, t0 + 0.4);
+      tl.set(id, { opacity: 0 }, end - 0.02);
+    });
+    // The panel stays up while consecutive lines have cards; only its content changes.
+    runs.forEach((r) => {
+      tl.fromTo("#d-panel", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, r.start);
+      tl.to("#d-panel", { opacity: 0, duration: 0.1 }, r.end - 0.1);
+    });
+    tl.to({}, { duration: 0.01 }, (window.TOTAL || 20) - 0.02);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>
